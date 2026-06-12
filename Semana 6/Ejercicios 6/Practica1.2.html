@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario 2</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightgreen;
+        }
+
+        table {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .boton {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Ejercicios 6/Practica1.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <center>
+        <h1>Registro de Usuario</h1>
+        <form>
+            <table border="1">
+                <tr>
+                    <td>Usuario:</td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Contraseña:</td>
+                    <td><input type="password"></td>
+                </tr>
+                <tr>
+                    <td>Género:</td>
+                    <td>
+                        <input type="radio" name="g"> Masculino
+                        <input type="radio" name="g"> Femenino
+                    </td>
+                </tr>
+                <tr>
+                    <td>País:</td>
+                    <td>
+                        <select>
+                            <option>El Salvador</option>
+                            <option>Guatemala</option>
+                            <option>Honduras</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Registrar">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </center>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiquetas HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightblue;
+            margin: 20px;
+        }
+
+        table {
+            width: 70%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+
+        .boton {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            background-color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Semana2.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <table>
+        <tr>
+            <th>Texto</th>
+            <th>Etiqueta utilizada</th>
+        </tr>
+        <tr>
+            <td><b>Texto</b></td>
+            <td>&lt;b&gt;Texto&lt;/b&gt;</td>
+        </tr>
+        <tr>
+            <td><i>Texto</i></td>
+            <td>&lt;i&gt;Texto&lt;/i&gt;</td>
+        </tr>
+        <tr>
+            <td>Texto<sup>2</sup></td>
+            <td>&lt;sup&gt;2&lt;/sup&gt;</td>
+        </tr>
+        <tr>
+            <td>Texto<sub>2</sub></td>
+            <td>&lt;sub&gt;2&lt;/sub&gt;</td>
+        </tr>
+        <tr>
+            <td><s>Texto</s></td>
+            <td>&lt;s&gt;Texto&lt;/s&gt;</td>
+        </tr>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Posicionamiento Relativo</title>
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        .boton {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+        }
+
+        .caja1 {
+            position: relative;
+            left: 50px;
+            background: white;
+            border: 3px solid blue;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        .caja2 {
+            position: relative;
+            left: 100px;
+            background: lightyellow;
+            border: 3px solid green;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        img {
+            width: 250px;
+            border-radius: 15px;
+        }
+
+        p {
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        .siguiente {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .siguiente:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../Semana9.html">
+        <button class="boton">Volver a Portafolio</button>
+    </a>
+    <a href="../Ejercicios 9/Practica1.2.html">
+        <button class="siguiente">
+            Siguiente →
+        </button>
+    </a>
+    <br><br><br>
+    <h1 align="center">Posicionamiento Relativo</h1>
+    <div class="caja1">
+        <img src="https://picsum.photos/300/200">
+        <p>
+            El posicionamiento relativo permite mover un elemento desde su posición original.
+            La caja conserva el espacio que ocupaba inicialmente dentro de la página.
+            Es una técnica muy utilizada para realizar pequeños ajustes de diseño.
+            También ayuda a organizar elementos visuales sin alterar completamente la estructura.
+            Su uso es muy frecuente en páginas web modernas.
+        </p>
+    </div>
+    <div class="caja2">
+        <p>
+            Las propiedades left, right, top y bottom permiten desplazar elementos.
+            El contenido sigue siendo parte del flujo normal del documento.
+            Los diseñadores utilizan este método para acomodar objetos visuales.
+            Resulta útil cuando se necesitan movimientos controlados.
+            Es una herramienta fundamental dentro de CSS.
+        </p>
+        <p>
+            Aprender posicionamiento relativo ayuda a comprender otros tipos de posición.
+            Es uno de los conceptos básicos para la maquetación web.
+            Permite crear diseños flexibles y organizados.
+            Su implementación es sencilla y efectiva.
+            Es ampliamente utilizado en proyectos web.
+        </p>
+    </div>
+</body>
+
+</html>

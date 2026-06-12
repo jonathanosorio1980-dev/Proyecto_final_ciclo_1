@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Descuento de Compra</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 500px;
+            margin: auto;
+            margin-top: 100px;
+            background-color: white;
+            padding: 20px;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 300px;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            color: darkblue;
+        }
+    </style>
+    <script>
+        function calcularPago() {
+            let nombre =
+                document.getElementById("nombre").value;
+            let compra =
+                parseFloat(document.getElementById("compra").value);
+            let descuento = 0;
+            if (compra > 150) {
+                descuento = compra * 0.10;
+            } else if (compra > 75) {
+                descuento = compra * 0.05;
+            }
+            let totalPagar = compra - descuento;
+            document.getElementById("resultado").innerHTML =
+                "<b>Nombre del Cliente:</b> " + nombre +
+                "<br><b>Valor de la Compra:</b> $" + compra.toFixed(2) +
+                "<br><b>Descuento:</b> $" + descuento.toFixed(2) +
+                "<br><b>Monto Real a Pagar:</b> $" + totalPagar.toFixed(2);
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <fieldset>
+        <h1>Cálculo de Descuento</h1>
+        <label>Nombre del Cliente:</label><br>
+        <input type="text" id="nombre" placeholder="Ingrese el nombre">
+        <br>
+        <label>Valor de la Compra:</label><br>
+        <input type="number" id="compra" placeholder="Ingrese el monto de la compra">
+        <br>
+        <button onclick="calcularPago()">
+            Calcular Pago
+        </button>
+        <div id="resultado" class="resultado"></div>
+    </fieldset>
+</body>
+
+</html>

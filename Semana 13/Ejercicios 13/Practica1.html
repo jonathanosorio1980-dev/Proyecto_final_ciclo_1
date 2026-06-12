@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Operaciones Matemáticas</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function suma(a, b) {
+            return a + b;
+        }
+        function resta(a, b) {
+            return a - b;
+        }
+        function multiplicacion(a, b) {
+            return a * b;
+        }
+        function division(a, b) {
+            return a / b;
+        }
+        function modulo(a, b) {
+            return a % b;
+        }
+        function calcular() {
+            let num1 = parseFloat(prompt("Ingrese el primer número:"));
+            let num2 = parseFloat(prompt("Ingrese el segundo número:"));
+            alert("Suma: " + suma(num1, num2));
+            alert("Resta: " + resta(num1, num2));
+            alert("Multiplicación: " + multiplicacion(num1, num2));
+            alert("División: " + division(num1, num2));
+            alert("Módulo: " + modulo(num1, num2));
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <h1>Operaciones Matemáticas Básicas</h1>
+    <p>
+        Presione el botón para ingresar dos números y obtener los resultados.
+    </p>
+    <button onclick="calcular()">
+        Iniciar Cálculo
+    </button>
+</body>
+
+</html>

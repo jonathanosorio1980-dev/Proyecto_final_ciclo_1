@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semana 13 – Jonathan David Portillo Osorio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0f2340;
+            --teal: #1a7f7a;
+            --teal-lt: #22a89f;
+            --gold: #e8a832;
+            --cream: #f5f0e8;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 24px rgba(15, 35, 64, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ─────────────────────────────────────────────── */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #163452 60%, #1a4a6b 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26, 127, 122, .35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232, 168, 50, .18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 56px 32px 48px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, .65);
+            font-size: .82rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: .04em;
+            transition: color .2s;
+            z-index: 2;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 168, 50, .18);
+            border: 1px solid rgba(232, 168, 50, .45);
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            animation: fadeDown .6s ease both;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            animation: fadeDown .7s .1s ease both;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            font-size: clamp(.95rem, 2.5vw, 1.1rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, .75);
+            max-width: 520px;
+            animation: fadeDown .7s .2s ease both;
+        }
+
+        .divider-line {
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-lt), var(--gold));
+            border-radius: 2px;
+            animation: fadeDown .7s .3s ease both;
+        }
+
+        .week-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 127, 122, .22);
+            border: 1px solid rgba(34, 168, 159, .4);
+            color: var(--teal-lt);
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 999px;
+            animation: fadeDown .7s .35s ease both;
+        }
+
+        /* ── MAIN ───────────────────────────────────────────────── */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(15, 35, 64, .25), transparent);
+        }
+
+        .count-tag {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .1);
+            border: 1px solid rgba(26, 127, 122, .2);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .section-sub {
+            color: var(--gray);
+            font-size: .92rem;
+            margin-bottom: 36px;
+        }
+
+        /* ── GRID 4 columnas ────────────────────────────────────── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        /* ── CARDS ──────────────────────────────────────────────── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(15, 35, 64, .08);
+            border-radius: 18px;
+            padding: 24px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            box-shadow: var(--shadow);
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+            animation: fadeUp .5s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-lt), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s ease;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 85% 85%, rgba(26, 127, 122, .06), transparent 70%);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(15, 35, 64, .16);
+            border-color: rgba(26, 127, 122, .3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: .04s
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .08s
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .12s
+        }
+
+        .card:nth-child(4) {
+            animation-delay: .16s
+        }
+
+        .card:nth-child(5) {
+            animation-delay: .20s
+        }
+
+        .card:nth-child(6) {
+            animation-delay: .24s
+        }
+
+        .card:nth-child(7) {
+            animation-delay: .28s
+        }
+
+        .card:nth-child(8) {
+            animation-delay: .32s
+        }
+
+        .card:nth-child(9) {
+            animation-delay: .36s
+        }
+
+        .card:nth-child(10) {
+            animation-delay: .40s
+        }
+
+        .card:nth-child(11) {
+            animation-delay: .44s
+        }
+
+        .card:nth-child(12) {
+            animation-delay: .48s
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--teal-lt);
+            opacity: .25;
+            line-height: 1;
+            font-weight: 700;
+            transition: opacity .2s;
+        }
+
+        .card:hover .card-num {
+            opacity: .52;
+        }
+
+        .card-icon-wrap {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(26, 127, 122, .12), rgba(34, 168, 159, .08));
+            border: 1px solid rgba(26, 127, 122, .18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: background .2s, border-color .2s;
+        }
+
+        .card:hover .card-icon-wrap {
+            background: linear-gradient(135deg, rgba(26, 127, 122, .22), rgba(34, 168, 159, .15));
+            border-color: rgba(26, 127, 122, .35);
+        }
+
+        .card-label {
+            font-size: .63rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .08);
+            border: 1px solid rgba(26, 127, 122, .18);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: .98rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--navy);
+            flex: 1;
+        }
+
+        .card-desc {
+            font-size: .78rem;
+            color: var(--gray);
+            line-height: 1.55;
+            font-weight: 300;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .tag {
+            font-size: .63rem;
+            font-weight: 500;
+            color: var(--navy);
+            background: rgba(15, 35, 64, .06);
+            border: 1px solid rgba(15, 35, 64, .1);
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+
+        .card-arrow {
+            font-size: .74rem;
+            font-weight: 500;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity .2s, gap .2s;
+            flex-shrink: 0;
+        }
+
+        .card:hover .card-arrow {
+            opacity: 1;
+            gap: 7px;
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────── */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .5);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: .82rem;
+            letter-spacing: .03em;
+        }
+
+        footer strong {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 660px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .card {
+                padding: 20px 14px 16px;
+            }
+
+            .back-link {
+                top: 16px;
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <a class="back-link" href="../index.html">← Volver al portafolio</a>
+        <div class="header-inner">
+            <div class="badge">✦ Portafolio Académico</div>
+            <div class="week-pill">📅 Semana 13</div>
+            <h1>Jonathan David<br><span>Portillo Osorio</span></h1>
+            <div class="divider-line"></div>
+            <p class="subtitle">Ejercicios de la décimo tercera semana — Sintaxis Básica de JavaScript</p>
+        </div>
+    </header>
+    <!-- MAIN -->
+    <main>
+        <div class="section-header">
+            <h2 class="section-title">Ejercicios</h2>
+            <span class="count-tag">12 ejercicios</span>
+        </div>
+        <p class="section-sub">Selecciona un ejercicio para acceder a su contenido.</p>
+        <div class="grid">
+            <!-- 01 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica1.html">
+                <div class="card-header">
+                    <span class="card-num">01</span>
+                    <div class="card-icon-wrap">🧮</div>
+                </div>
+                <span class="card-label">Ejercicio 1</span>
+                <span class="card-title">Operaciones matemáticas con prompt y alert</span>
+                <p class="card-desc">Página que pide dos números con prompt, realiza suma, resta, multiplicación,
+                    división y módulo, y muestra cada resultado con alert usando funciones.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">prompt</span><span class="tag">alert</span><span
+                            class="tag">function</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 02 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica2.html">
+                <div class="card-header">
+                    <span class="card-num">02</span>
+                    <div class="card-icon-wrap">💰</div>
+                </div>
+                <span class="card-label">Ejercicio 2</span>
+                <span class="card-title">Interés simple y capital final</span>
+                <p class="card-desc">Calcula el interés simple y capital final de un depósito a 4 años con 6% anual.
+                    Formulario para ingresar el capital y función que aplica I = P·i·n.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">fórmula</span><span class="tag">function</span><span
+                            class="tag">form</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 03 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica3.html">
+                <div class="card-header">
+                    <span class="card-num">03</span>
+                    <div class="card-icon-wrap">➕</div>
+                </div>
+                <span class="card-label">Ejercicio 3</span>
+                <span class="card-title">Acumulador de montos con prompts</span>
+                <p class="card-desc">El usuario ingresa montos de forma acumulada con prompts. Si responde "s" continúa
+                    ingresando; de lo contrario muestra el total acumulado en un alert.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">prompt</span><span class="tag">bucle</span><span
+                            class="tag">acumulador</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 04 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica4.html">
+                <div class="card-header">
+                    <span class="card-num">04</span>
+                    <div class="card-icon-wrap">✖️</div>
+                </div>
+                <span class="card-label">Ejercicio 4</span>
+                <span class="card-title">Tabla de multiplicar de un número</span>
+                <p class="card-desc">El usuario ingresa un número entre 1 y 10 mediante un formulario y el programa
+                    imprime su tabla de multiplicar completa en un alert.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">for</span><span class="tag">alert</span><span
+                            class="tag">form</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 05 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica5.html">
+                <div class="card-header">
+                    <span class="card-num">05</span>
+                    <div class="card-icon-wrap">🔢</div>
+                </div>
+                <span class="card-label">Ejercicio 5</span>
+                <span class="card-title">Pares e impares en un rango</span>
+                <p class="card-desc">El usuario ingresa dos números y el programa muestra en un alert cuántos y cuáles
+                    son pares e impares dentro de ese rango. Con formulario de ingreso.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">for</span><span class="tag">módulo</span><span
+                            class="tag">rango</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 06 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica6.html">
+                <div class="card-header">
+                    <span class="card-num">06</span>
+                    <div class="card-icon-wrap">🏛️</div>
+                </div>
+                <span class="card-label">Ejercicio 6</span>
+                <span class="card-title">Herencia por hijos del empresario</span>
+                <p class="card-desc">Dado el monto de la fortuna y la cantidad de hijos, calcula cuánto corresponde a
+                    cada hijo para que reciban partes iguales de la herencia.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">división</span><span class="tag">function</span><span
+                            class="tag">form</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 07 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica7.html">
+                <div class="card-header">
+                    <span class="card-num">07</span>
+                    <div class="card-icon-wrap">⛽</div>
+                </div>
+                <span class="card-label">Ejercicio 7</span>
+                <span class="card-title">Costo de viaje en vehículo</span>
+                <p class="card-desc">Calcula el costo en dólares de un viaje dado los km. El vehículo recorre 35 km por
+                    galón y el galón cuesta $3.45. El usuario ingresa la distancia.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">fórmula</span><span class="tag">input</span><span
+                            class="tag">cálculo</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 08 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica8.html">
+                <div class="card-header">
+                    <span class="card-num">08</span>
+                    <div class="card-icon-wrap">🏷️</div>
+                </div>
+                <span class="card-label">Ejercicio 8</span>
+                <span class="card-title">Descuento por monto de compra</span>
+                <p class="card-desc">Dado el valor de compra y nombre del cliente, aplica: sin descuento si ≤$75, 5% si
+                    >$75 y 10% si >$150. Muestra nombre, compra y monto final.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">if/else</span><span class="tag">descuento</span><span
+                            class="tag">condicional</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 09 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica9.html">
+                <div class="card-header">
+                    <span class="card-num">09</span>
+                    <div class="card-icon-wrap">🚗</div>
+                </div>
+                <span class="card-label">Ejercicio 9</span>
+                <span class="card-title">Auto lote "Los Fantásticos"</span>
+                <p class="card-desc">Según la marca del carro (Toyota, Chevrolet, Ford, Hyundai) aplica impuestos y
+                    descuentos distintos. Calcula el precio final de compra.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">switch</span><span class="tag">impuestos</span><span
+                            class="tag">descuento</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 10 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica10.html">
+                <div class="card-header">
+                    <span class="card-num">10</span>
+                    <div class="card-icon-wrap">🎓</div>
+                </div>
+                <span class="card-label">Ejercicio 10</span>
+                <span class="card-title">Promedio y aprobados de 5 alumnos</span>
+                <p class="card-desc">Ingresa nombre y tres notas de 5 alumnos. Calcula el promedio de cada uno e indica
+                    cuántos aprobaron y cuántos reprobaron.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">array</span><span class="tag">promedio</span><span
+                            class="tag">for</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 11 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica11.html">
+                <div class="card-header">
+                    <span class="card-num">11</span>
+                    <div class="card-icon-wrap">➕➖</div>
+                </div>
+                <span class="card-label">Ejercicio 11</span>
+                <span class="card-title">Positivos, negativos y nulos</span>
+                <p class="card-desc">El usuario ingresa 10 números. El programa cuenta y muestra cuántos son positivos,
+                    cuántos negativos y cuántos son iguales a cero.</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">contador</span><span class="tag">for</span><span
+                            class="tag">condicional</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- 12 -->
+            <a class="card" href="../Semana 13/Ejercicios 13/Practica12.html">
+                <div class="card-header">
+                    <span class="card-num">12</span>
+                    <div class="card-icon-wrap">📊</div>
+                </div>
+                <span class="card-label">Ejercicio 12</span>
+                <span class="card-title">Vector de 12 elementos: CIERTO, FALSO o MIXTO</span>
+                <p class="card-desc">Dado un vector de 12 elementos determina si todos son positivos (CIERTO), todos
+                    negativos (FALSO) o tiene ambos tipos (MIXTO).</p>
+                <div class="card-footer">
+                    <div class="card-tags"><span class="tag">array</span><span class="tag">vector</span><span
+                            class="tag">lógica</span></div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <strong>Jonathan David Portillo Osorio</strong> &nbsp;·&nbsp; Diseño de Páginas Web &nbsp;·&nbsp; Semana 13
+        &nbsp;·&nbsp; © 2026
+    </footer>
+</body>
+
+</html>

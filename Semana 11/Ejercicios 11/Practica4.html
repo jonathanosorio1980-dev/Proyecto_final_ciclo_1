@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Amanecer, Atardecer y Anochecer</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Escenario */
+        .escena {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            animation: cielo 18s infinite;
+        }
+
+        /* Sol */
+        .sol {
+            width: 100px;
+            height: 100px;
+            background: yellow;
+            border-radius: 50%;
+            position: absolute;
+            left: 10%;
+            animation: moverSol 18s infinite linear;
+            box-shadow: 0 0 40px yellow;
+        }
+
+        /* Luna */
+        .luna {
+            width: 80px;
+            height: 80px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            position: absolute;
+            right: 10%;
+            opacity: 0;
+            animation: moverLuna 18s infinite linear;
+            box-shadow: 0 0 25px white;
+        }
+
+        /* Montañas */
+        .montana1 {
+            position: absolute;
+            bottom: 150px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-bottom: 300px solid darkgreen;
+        }
+
+        .montana2 {
+            position: absolute;
+            bottom: 150px;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-bottom: 280px solid green;
+        }
+
+        /* Árboles */
+        .arbol {
+            position: absolute;
+            bottom: 150px;
+            width: 20px;
+            height: 100px;
+            background: brown;
+        }
+
+        .arbol::before {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: green;
+            border-radius: 50%;
+            left: -30px;
+            top: -50px;
+        }
+
+        .a1 {
+            left: 200px;
+        }
+
+        .a2 {
+            left: 350px;
+        }
+
+        .a3 {
+            right: 250px;
+        }
+
+        .a4 {
+            right: 120px;
+        }
+
+        /* Suelo */
+        .suelo {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            background: green;
+        }
+
+        /* Texto */
+        .titulo {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 20px;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        /* Botón */
+        .boton {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        /* Animación del cielo */
+        @keyframes cielo {
+            0% {
+                background: #FFB347;
+            }
+
+            25% {
+                background: #87CEEB;
+            }
+
+            50% {
+                background: #FF7F50;
+            }
+
+            75% {
+                background: #191970;
+            }
+
+            100% {
+                background: #FFB347;
+            }
+        }
+
+        /* Movimiento del sol */
+        @keyframes moverSol {
+            0% {
+                top: 75%;
+                left: 5%;
+            }
+
+            25% {
+                top: 20%;
+                left: 25%;
+            }
+
+            50% {
+                top: 15%;
+                left: 50%;
+            }
+
+            75% {
+                top: 75%;
+                left: 75%;
+            }
+
+            100% {
+                top: 75%;
+                left: 95%;
+            }
+        }
+
+        /* Movimiento de la luna */
+        @keyframes moverLuna {
+
+            0%,
+            50% {
+                opacity: 0;
+            }
+
+            60% {
+                opacity: 1;
+                top: 60%;
+                right: 10%;
+            }
+
+            75% {
+                opacity: 1;
+                top: 20%;
+                right: 30%;
+            }
+
+            90% {
+                opacity: 1;
+                top: 15%;
+                right: 50%;
+            }
+
+            100% {
+                opacity: 0;
+                top: 60%;
+                right: 70%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../Semana11.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <div class="escena">
+        <div class="titulo">
+            Amanecer - Atardecer - Anochecer
+        </div>
+        <div class="sol"></div>
+        <div class="luna"></div>
+        <div class="montana1"></div>
+        <div class="montana2"></div>
+        <div class="arbol a1"></div>
+        <div class="arbol a2"></div>
+        <div class="arbol a3"></div>
+        <div class="arbol a4"></div>
+        <div class="suelo"></div>
+    </div>
+</body>
+
+</html>

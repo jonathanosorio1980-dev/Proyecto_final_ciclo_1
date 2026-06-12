@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login de Usuario</title>
+    <style>
+        body {
+
+            font-family: Arial;
+
+            background-color: lightblue;
+
+        }
+
+        fieldset {
+
+            width: 400px;
+
+            margin: auto;
+
+            background-color: white;
+
+            padding: 20px;
+
+            border: 4px solid black;
+
+            border-radius: 10px;
+
+        }
+
+        input,
+        select {
+
+            width: 250px;
+
+            padding: 8px;
+
+            margin-top: 5px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .boton {
+
+            width: auto;
+
+            padding: 10px 15px;
+
+        }
+
+        .volver {
+
+            position: absolute;
+
+            top: 10px;
+
+            left: 10px;
+
+            padding: 10px 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background-color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        .volver:hover {
+
+            background-color: lightgray;
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Semana7.html">
+        <button class="volver">
+
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <form>
+        <fieldset>
+            <legend>Acceso al Sistema</legend>
+            <label>Usuario</label><br>
+            <input type="text" required>
+            <br>
+            <label>Contraseña</label><br>
+            <!-- Contraseña encriptada/oculta -->
+            <input type="password" required>
+            <br>
+            <label>Perfil del Usuario</label><br>
+            <select required>
+                <option value="">--Seleccionar--</option>
+                <option>Administrador</option>
+                <option>Empleado</option>
+                <option>Cliente</option>
+            </select>
+            <br><br>
+            <input class="boton" type="submit" value="Ingresar">
+            <input class="boton" type="reset" value="Limpiar">
+        </fieldset>
+    </form>
+</body>
+
+</html>

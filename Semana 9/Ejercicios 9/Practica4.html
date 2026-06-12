@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Heroes V</title>
+    <style>
+        body {
+            background-color: lightgray;
+            font-family: Arial, sans-serif;
+        }
+
+        #contenedor {
+            width: 900px;
+            margin: auto;
+            border: 3px solid black;
+            background-color: white;
+        }
+
+        #banner {
+            height: 150px;
+            background-image: url("https://picsum.photos/900/150");
+            background-size: cover;
+        }
+
+        #contenido {
+            width: 75%;
+            float: left;
+            min-height: 350px;
+            text-align: center;
+        }
+
+        #contenido img {
+            width: 250px;
+            margin-top: 20px;
+        }
+
+        #contenido p {
+            text-align: justify;
+            padding: 15px;
+            line-height: 1.5;
+        }
+
+        #menu {
+            width: 25%;
+            float: right;
+        }
+
+        #menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #menu li {
+            background-color: green;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-bottom: 1px solid white;
+        }
+
+        #menu li:hover {
+            background-color: darkgreen;
+        }
+
+        #personaje {
+            text-align: center;
+            padding: 10px;
+        }
+
+        #personaje img {
+            width: 120px;
+        }
+
+        #footer {
+            clear: both;
+            background-image: url("https://picsum.photos/900/180");
+            background-size: cover;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .icono {
+            width: 45px;
+            margin: 10px;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+
+        .icono:hover {
+            filter: grayscale(0%);
+        }
+
+        .boton {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../Semana9.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <div id="contenedor">
+        <div id="banner"></div>
+        <div id="contenido">
+            <img src="../../Imagenes/supermario.jpg">
+            <p>
+                Mario es uno de los personajes más famosos de los videojuegos.
+                Fue creado por Nintendo y ha aparecido en una gran cantidad de
+                juegos, series y películas. Gracias a su popularidad se ha
+                convertido en uno de los personajes más reconocidos de la
+                industria del entretenimiento digital.
+            </p>
+        </div>
+        <div id="menu">
+            <ul>
+                <li>Inicio</li>
+                <li>Juegos</li>
+                <li>Consolas</li>
+                <li>Galería</li>
+                <li>Enlaces</li>
+                <li>Guías</li>
+                <li>Trucos</li>
+            </ul>
+            <div id="personaje">
+                <img src="../../Imagenes/supermario.jpg">
+            </div>
+        </div>
+        <div id="footer">
+            <img class="icono" src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+            <img class="icono" src="https://cdn-icons-png.flaticon.com/512/281/281764.png">
+            <img class="icono" src="https://cdn-icons-png.flaticon.com/512/732/732200.png">
+        </div>
+    </div>
+</body>
+
+</html>

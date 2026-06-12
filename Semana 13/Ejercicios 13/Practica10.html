@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Promedio de Alumnos</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 600px;
+            margin: auto;
+            margin-top: 50px;
+            background-color: white;
+            padding: 20px;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        input {
+            width: 120px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function calcular() {
+            let aprobados = 0;
+            let reprobados = 0;
+            let salida = "";
+            for (let i = 1; i <= 5; i++) {
+                let nombre =
+                    document.getElementById("nombre" + i).value;
+                let n1 =
+                    parseFloat(document.getElementById("n1" + i).value);
+                let n2 =
+                    parseFloat(document.getElementById("n2" + i).value);
+                let n3 =
+                    parseFloat(document.getElementById("n3" + i).value);
+                let promedio =
+                    (n1 + n2 + n3) / 3;
+                if (promedio >= 6) {
+                    aprobados++;
+                    estado = "Aprobado";
+                } else {
+                    reprobados++;
+                    estado = "Reprobado";
+                }
+                salida += nombre +
+                    " → Promedio: " +
+                    promedio.toFixed(2) +
+                    " (" + estado + ")<br>";
+            }
+            salida += "<hr>";
+            salida += "Aprobados: " + aprobados + "<br>";
+            salida += "Reprobados: " + reprobados;
+            document.getElementById("resultado").innerHTML =
+                salida;
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <fieldset>
+        <h1>Promedio de 5 Alumnos</h1>
+        <table border="1">
+            <tr>
+                <th>Nombre</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+                <th>Nota 3</th>
+            </tr>
+            <tr>
+                <td><input type="text" id="nombre1"></td>
+                <td><input type="number" id="n11"></td>
+                <td><input type="number" id="n21"></td>
+                <td><input type="number" id="n31"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="nombre2"></td>
+                <td><input type="number" id="n12"></td>
+                <td><input type="number" id="n22"></td>
+                <td><input type="number" id="n32"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="nombre3"></td>
+                <td><input type="number" id="n13"></td>
+                <td><input type="number" id="n23"></td>
+                <td><input type="number" id="n33"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="nombre4"></td>
+                <td><input type="number" id="n14"></td>
+                <td><input type="number" id="n24"></td>
+                <td><input type="number" id="n34"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="nombre5"></td>
+                <td><input type="number" id="n15"></td>
+                <td><input type="number" id="n25"></td>
+                <td><input type="number" id="n35"></td>
+            </tr>
+        </table>
+        <button onclick="calcular()">
+            Calcular Promedios
+        </button>
+        <div id="resultado"></div>
+    </fieldset>
+</body>
+
+</html>

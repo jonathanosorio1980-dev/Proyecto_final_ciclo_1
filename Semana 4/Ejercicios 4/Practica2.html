@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tabla de Estudiantes</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        td,
+        th {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .boton {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../Semana4.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <h2 align="center">Pagina web haciendo uso de las etiquetas de tablas</h2>
+
+    <p align="center">Etiqueta caption</p>
+
+    <table border="1" width="70%" align="center">
+
+        <th colspan="5" align="left">Escuela Especializada en Ingenieria ITCA-FEPADE</th>
+
+        <tr>
+            <th>Apellido</th>
+            <th>Nombre</th>
+            <th colspan="3">Notas</th>
+        </tr>
+
+        <tr>
+            <td>Hernández</td>
+            <td>Juan</td>
+            <td>7.5</td>
+            <td>9.5</td>
+            <td>2.30</td>
+        </tr>
+
+        <tr>
+            <td>Pérez</td>
+            <td>Miguel</td>
+            <td>2</td>
+            <td>5</td>
+            <td>1.5</td>
+        </tr>
+
+        <tr>
+            <td colspan="3">Información adicional de los estudiantes en clase</td>
+            <td colspan="2">Comentarios</td>
+        </tr>
+
+        <tr>
+            <td colspan="3">Explicación acerca de la actitud de los estudiantes en clase</td>
+            <td colspan="2">
+                Comentario 1: Explicacion acerca de la puntualidad del alumno______<br>
+                Comentario 2: Infomacion de la responsabilidad del alumno________
+            </td>
+
+
+        </tr>
+
+    </table>
+
+</body>
+
+</html>

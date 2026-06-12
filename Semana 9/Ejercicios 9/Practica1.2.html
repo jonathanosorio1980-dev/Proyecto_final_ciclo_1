@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Posicionamiento Absoluto</title>
+    <style>
+        body {
+            background-color: lightgreen;
+            font-family: Verdana;
+        }
+
+        .boton {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+        }
+
+        .contenedor {
+            position: relative;
+            height: 700px;
+        }
+
+        .caja1 {
+            position: absolute;
+            top: 100px;
+            left: 50px;
+            width: 300px;
+            background: white;
+            border: 3px solid red;
+            padding: 15px;
+        }
+
+        .caja2 {
+            position: absolute;
+            top: 100px;
+            right: 50px;
+            width: 300px;
+            background: white;
+            border: 3px solid blue;
+            padding: 15px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .siguiente {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .siguiente:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../Ejercicios 9/Practica1.1.html">
+        <button class="boton">Volver a Portafolio</button>
+    </a>
+    <a href="../Ejercicios 9/Practica1.3.html">
+        <button class="siguiente">
+            Siguiente →
+        </button>
+    </a>
+    <br><br><br>
+    <h1 align="center">Posicionamiento Absoluto</h1>
+    <div class="contenedor">
+        <div class="caja1">
+            <img src="https://picsum.photos/300/201">
+            <p>
+                El posicionamiento absoluto permite colocar elementos en coordenadas específicas.
+                Estos elementos dejan de ocupar espacio en el flujo normal del documento.
+                Es útil para crear diseños personalizados.
+                También se utiliza para superponer contenido.
+                Permite un control preciso de la ubicación.
+            </p>
+        </div>
+        <div class="caja2">
+            <p>
+                Las propiedades top, left, right y bottom determinan la ubicación exacta.
+                El elemento se posiciona respecto a su contenedor más cercano.
+                Es una técnica común en interfaces modernas.
+                Facilita la creación de diseños complejos.
+                Debe utilizarse cuidadosamente para mantener la organización.
+            </p>
+            <p>
+                El posicionamiento absoluto ofrece gran flexibilidad visual.
+                Permite colocar imágenes y textos en lugares concretos.
+                Se utiliza en menús, galerías y paneles informativos.
+                Es una herramienta poderosa para diseñadores web.
+                Forma parte esencial de CSS.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

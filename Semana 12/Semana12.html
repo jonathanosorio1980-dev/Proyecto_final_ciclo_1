@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semana 12 – Jonathan David Portillo Osorio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0f2340;
+            --teal: #1a7f7a;
+            --teal-lt: #22a89f;
+            --gold: #e8a832;
+            --cream: #f5f0e8;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 24px rgba(15, 35, 64, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ─────────────────────────────────────────────── */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #163452 60%, #1a4a6b 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26, 127, 122, .35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232, 168, 50, .18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 56px 32px 48px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, .65);
+            font-size: .82rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: .04em;
+            transition: color .2s;
+            z-index: 2;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 168, 50, .18);
+            border: 1px solid rgba(232, 168, 50, .45);
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            animation: fadeDown .6s ease both;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            animation: fadeDown .7s .1s ease both;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            font-size: clamp(.95rem, 2.5vw, 1.1rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, .75);
+            max-width: 520px;
+            animation: fadeDown .7s .2s ease both;
+        }
+
+        .divider-line {
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-lt), var(--gold));
+            border-radius: 2px;
+            animation: fadeDown .7s .3s ease both;
+        }
+
+        .week-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 127, 122, .22);
+            border: 1px solid rgba(34, 168, 159, .4);
+            color: var(--teal-lt);
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 999px;
+            animation: fadeDown .7s .35s ease both;
+        }
+
+        /* ── MAIN ───────────────────────────────────────────────── */
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(15, 35, 64, .25), transparent);
+        }
+
+        .count-tag {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .1);
+            border: 1px solid rgba(26, 127, 122, .2);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .section-sub {
+            color: var(--gray);
+            font-size: .92rem;
+            margin-bottom: 36px;
+        }
+
+        /* ── GRID 2 columnas ────────────────────────────────────── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        /* ── CARDS ──────────────────────────────────────────────── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(15, 35, 64, .08);
+            border-radius: 22px;
+            padding: 32px 26px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--navy);
+            box-shadow: var(--shadow);
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+            animation: fadeUp .5s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-lt), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s ease;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 85% 85%, rgba(26, 127, 122, .06), transparent 70%);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 48px rgba(15, 35, 64, .17);
+            border-color: rgba(26, 127, 122, .3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: .08s
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .18s
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            color: var(--teal-lt);
+            opacity: .25;
+            line-height: 1;
+            font-weight: 700;
+            transition: opacity .2s;
+        }
+
+        .card:hover .card-num {
+            opacity: .52;
+        }
+
+        .card-icon-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(26, 127, 122, .12), rgba(34, 168, 159, .08));
+            border: 1px solid rgba(26, 127, 122, .18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            transition: background .2s, border-color .2s;
+        }
+
+        .card:hover .card-icon-wrap {
+            background: linear-gradient(135deg, rgba(26, 127, 122, .22), rgba(34, 168, 159, .15));
+            border-color: rgba(26, 127, 122, .35);
+        }
+
+        .card-label {
+            font-size: .69rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .08);
+            border: 1px solid rgba(26, 127, 122, .18);
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--navy);
+        }
+
+        .card-desc {
+            font-size: .88rem;
+            color: var(--gray);
+            line-height: 1.62;
+            font-weight: 300;
+            flex: 1;
+        }
+
+        /* items list */
+        .items-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: .83rem;
+            color: var(--gray);
+            line-height: 1.45;
+        }
+
+        .item-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--teal-lt);
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+
+        /* ── BOOTSTRAP FORM PREVIEW ─────────────────────────────── */
+        .bs-form-preview {
+            width: 100%;
+            background: var(--white);
+            border: 1px solid rgba(15, 35, 64, .1);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bs-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .bs-col {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex: 1;
+        }
+
+        .bs-col.col-2 {
+            flex: 2;
+        }
+
+        .bs-label {
+            font-size: .6rem;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: .04em;
+        }
+
+        .bs-input {
+            height: 20px;
+            background: var(--white);
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 0 7px;
+            font-size: .62rem;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+        }
+
+        .bs-input.placeholder {
+            color: #bbb;
+        }
+
+        .bs-radio-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .bs-radio {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: .62rem;
+            color: var(--gray);
+        }
+
+        .bs-rdot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1.5px solid #ced4da;
+            flex-shrink: 0;
+        }
+
+        .bs-rdot.checked {
+            background: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+        .bs-textarea {
+            height: 28px;
+            background: var(--white);
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            width: 100%;
+        }
+
+        .bs-btn-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .bs-btn {
+            padding: 4px 14px;
+            border-radius: 4px;
+            font-size: .65rem;
+            font-weight: 600;
+        }
+
+        .bs-btn.primary {
+            background: #0d6efd;
+            color: var(--white);
+        }
+
+        .bs-btn.secondary {
+            background: var(--white);
+            color: var(--navy);
+            border: 1px solid #ced4da;
+        }
+
+        /* ── RESPONSIVE SITE PREVIEW ────────────────────────────── */
+        .responsive-preview {
+            width: 100%;
+            display: flex;
+            gap: 6px;
+            align-items: flex-end;
+        }
+
+        /* desktop */
+        .rp-desktop {
+            flex: 2;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(15, 35, 64, .12);
+        }
+
+        .rp-navbar {
+            background: var(--navy);
+            padding: 5px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .rp-logo {
+            width: 20px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        .rp-nav-links {
+            display: flex;
+            gap: 6px;
+        }
+
+        .rp-nav-link {
+            font-size: .55rem;
+            color: rgba(255, 255, 255, .7);
+        }
+
+        .rp-search {
+            width: 40px;
+            height: 12px;
+            background: rgba(255, 255, 255, .15);
+            border-radius: 3px;
+        }
+
+        .rp-body {
+            background: #f8f9fa;
+            padding: 6px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .rp-row-cols {
+            display: flex;
+            gap: 4px;
+        }
+
+        .rp-col-block {
+            flex: 1;
+            height: 18px;
+            background: var(--white);
+            border: 1px solid #dee2e6;
+            border-radius: 3px;
+        }
+
+        .rp-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .rp-table td {
+            font-size: .5rem;
+            color: var(--gray);
+            border: 1px solid #dee2e6;
+            padding: 2px 4px;
+        }
+
+        .rp-table tr:nth-child(odd) td {
+            background: rgba(13, 110, 253, .05);
+        }
+
+        /* mobile */
+        .rp-mobile {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(15, 35, 64, .12);
+        }
+
+        .rp-mobile-nav {
+            background: var(--navy);
+            padding: 5px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .rp-hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .rp-hamburger span {
+            width: 10px;
+            height: 1.5px;
+            background: rgba(255, 255, 255, .8);
+            border-radius: 1px;
+        }
+
+        .rp-mobile-body {
+            background: #f8f9fa;
+            padding: 5px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .rp-mobile-block {
+            height: 12px;
+            background: var(--white);
+            border: 1px solid #dee2e6;
+            border-radius: 3px;
+        }
+
+        .card-footer {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tag {
+            font-size: .69rem;
+            font-weight: 500;
+            color: var(--navy);
+            background: rgba(15, 35, 64, .06);
+            border: 1px solid rgba(15, 35, 64, .1);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .card-arrow {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity .2s, gap .2s;
+            flex-shrink: 0;
+        }
+
+        .card:hover .card-arrow {
+            opacity: 1;
+            gap: 9px;
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────── */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .5);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: .82rem;
+            letter-spacing: .03em;
+        }
+
+        footer strong {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 620px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 26px 18px 22px;
+            }
+
+            .back-link {
+                top: 16px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <a class="back-link" href="../index.html">← Volver al portafolio</a>
+        <div class="header-inner">
+            <div class="badge">✦ Portafolio Académico</div>
+            <div class="week-pill">📅 Semana 12</div>
+            <h1>Jonathan David<br><span>Portillo Osorio</span></h1>
+            <div class="divider-line"></div>
+            <p class="subtitle">Ejercicios de la duodécima semana — Bootstrap y Diseño Responsivo</p>
+        </div>
+    </header>
+    <!-- MAIN -->
+    <main>
+        <div class="section-header">
+            <h2 class="section-title">Ejercicios</h2>
+            <span class="count-tag">2 ejercicios</span>
+        </div>
+        <p class="section-sub">Selecciona un ejercicio para acceder a su contenido.</p>
+        <div class="grid">
+            <!-- ── Ejercicio 1 ── -->
+            <a class="card" href="../Semana 12/Ejercicios 12/Practica1.html">
+                <div class="card-header">
+                    <span class="card-num">01</span>
+                    <div class="card-icon-wrap">📋</div>
+                </div>
+                <span class="card-label">Ejercicio 1</span>
+                <span class="card-title">Formulario con sistema<br>de rejillas Bootstrap</span>
+                <p class="card-desc">Replicar el formulario de contacto usando el sistema de grid y las clases de
+                    formulario de Bootstrap: columnas, filas, inputs y botones estilizados.</p>
+                <div class="bs-form-preview">
+                    <div class="bs-row">
+                        <div class="bs-col col-2">
+                            <span class="bs-label">Nombre*</span>
+                            <div class="bs-input placeholder">Nombre de contacto</div>
+                        </div>
+                        <div class="bs-col col-2">
+                            <span class="bs-label">Dirección*</span>
+                            <div class="bs-input placeholder">Dirección</div>
+                        </div>
+                    </div>
+                    <div class="bs-row">
+                        <div class="bs-col">
+                            <span class="bs-label">Teléfono</span>
+                            <div class="bs-input placeholder">0000-0000</div>
+                        </div>
+                        <div class="bs-col">
+                            <span class="bs-label">Tel. Móvil</span>
+                            <div class="bs-input placeholder">0000-0000</div>
+                        </div>
+                        <div class="bs-col">
+                            <span class="bs-label">NRC</span>
+                            <div class="bs-input placeholder">000000-0</div>
+                        </div>
+                        <div class="bs-col">
+                            <span class="bs-label">NIT</span>
+                            <div class="bs-input placeholder">0000-000000-000-0</div>
+                        </div>
+                    </div>
+                    <div class="bs-row">
+                        <div class="bs-col">
+                            <span class="bs-label">Acceso a crédito</span>
+                            <div class="bs-radio-row">
+                                <div class="bs-radio">
+                                    <div class="bs-rdot"></div> Sí
+                                </div>
+                                <div class="bs-radio">
+                                    <div class="bs-rdot checked"></div> No
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bs-col col-2">
+                            <span class="bs-label">Descripción</span>
+                            <div class="bs-textarea"></div>
+                        </div>
+                    </div>
+                    <div class="bs-btn-row">
+                        <div class="bs-btn secondary">Cancelar</div>
+                        <div class="bs-btn primary">Guardar</div>
+                    </div>
+                </div>
+                <div class="items-list">
+                    <div class="item-row">
+                        <div class="item-dot"></div>Sistema de rejillas con col-md, col-sm, col-lg
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Clases form-control, form-group de Bootstrap
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Botones btn-primary y btn-secondary
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">Bootstrap</span>
+                        <span class="tag">grid</span>
+                        <span class="tag">form-control</span>
+                    </div>
+                    <span class="card-arrow">Ver ejercicio →</span>
+                </div>
+            </a>
+            <!-- ── Ejercicio 2 ── -->
+            <a class="card" href="../Semana 12/Ejercicios 12/Practica2.html">
+                <div class="card-header">
+                    <span class="card-num">02</span>
+                    <div class="card-icon-wrap">📱</div>
+                </div>
+                <span class="card-label">Ejercicio 2</span>
+                <span class="card-title">Sitio web responsivo<br>con Bootstrap</span>
+                <p class="card-desc">Sitio de al menos 3 páginas enlazadas, completamente responsivo para móvil, tablet
+                    y escritorio. Navbar colapsable, tabla striped y custom.css.</p>
+                <div class="responsive-preview">
+                    <div class="rp-desktop">
+                        <div class="rp-navbar">
+                            <div class="rp-logo"></div>
+                            <div class="rp-nav-links">
+                                <span class="rp-nav-link">Inicio</span>
+                                <span class="rp-nav-link">Páginas</span>
+                            </div>
+                            <div class="rp-search"></div>
+                        </div>
+                        <div class="rp-body">
+                            <div class="rp-row-cols">
+                                <div class="rp-col-block"></div>
+                                <div class="rp-col-block"></div>
+                                <div class="rp-col-block"></div>
+                            </div>
+                            <table class="rp-table">
+                                <tr>
+                                    <td>Col 1</td>
+                                    <td>Col 2</td>
+                                    <td>Col 3</td>
+                                </tr>
+                                <tr>
+                                    <td>Dato</td>
+                                    <td>Dato</td>
+                                    <td>Dato</td>
+                                </tr>
+                                <tr>
+                                    <td>Dato</td>
+                                    <td>Dato</td>
+                                    <td>Dato</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="rp-mobile">
+                        <div class="rp-mobile-nav">
+                            <div class="rp-logo" style="width:14px;height:9px;"></div>
+                            <div class="rp-hamburger">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="rp-mobile-body">
+                            <div class="rp-mobile-block"></div>
+                            <div class="rp-mobile-block"></div>
+                            <div class="rp-mobile-block"></div>
+                            <div class="rp-mobile-block"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="items-list">
+                    <div class="item-row">
+                        <div class="item-dot"></div>Mínimo 3 páginas enlazadas con contenido estático
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Navbar colapsable con logotipo, 2 enlaces y buscador
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Tabla responsiva con bordes y tipo striped
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Estilos personalizados en archivo custom.css separado
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">Bootstrap</span>
+                        <span class="tag">navbar</span>
+                        <span class="tag">responsive</span>
+                        <span class="tag">custom.css</span>
+                    </div>
+                    <span class="card-arrow">Ver ejercicio →</span>
+                </div>
+            </a>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <strong>Jonathan David Portillo Osorio</strong> &nbsp;·&nbsp; Diseño de Páginas Web &nbsp;·&nbsp; Semana 12
+        &nbsp;·&nbsp; © 2026
+    </footer>
+</body>
+
+</html>

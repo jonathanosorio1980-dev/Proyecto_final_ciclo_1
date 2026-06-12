@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vehículo en Movimiento</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: skyblue;
+        }
+
+        .boton {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .boton:hover {
+            background: lightgray;
+        }
+
+        /* Cielo */
+        .cielo {
+            width: 100%;
+            height: 80vh;
+            background: skyblue;
+            position: relative;
+        }
+
+        /* Fondo animado */
+        .fondo {
+            position: absolute;
+            bottom: 120px;
+            width: 200%;
+            height: 250px;
+            animation: moverFondo 10s linear infinite;
+        }
+
+        /* Casas */
+        .casa {
+            width: 120px;
+            height: 100px;
+            background: #d2691e;
+            border: 2px solid black;
+            float: left;
+            margin: 40px;
+            position: relative;
+        }
+
+        .casa:before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: -10px;
+            border-left: 70px solid transparent;
+            border-right: 70px solid transparent;
+            border-bottom: 50px solid red;
+        }
+
+        /* Árboles */
+        .arbol {
+            width: 25px;
+            height: 90px;
+            background: brown;
+            float: left;
+            margin: 60px 30px;
+            position: relative;
+        }
+
+        .arbol:before {
+            content: "";
+            width: 80px;
+            height: 80px;
+            background: green;
+            border-radius: 50%;
+            position: absolute;
+            left: -28px;
+            top: -50px;
+        }
+
+        /* Carretera */
+        .carretera {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: #444;
+        }
+
+        /* Vehículo */
+        .carro {
+            position: absolute;
+            bottom: 70px;
+            left: 40%;
+            width: 220px;
+            height: 70px;
+            background: red;
+            border-radius: 10px;
+        }
+
+        .carro:before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 50px;
+            background: red;
+            top: -35px;
+            left: 50px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* Ventanas */
+        .ventana {
+            position: absolute;
+            width: 40px;
+            height: 30px;
+            background: lightblue;
+            top: -28px;
+        }
+
+        .v1 {
+            left: 60px;
+        }
+
+        .v2 {
+            left: 115px;
+        }
+
+        /* Llantas */
+        .llanta {
+            width: 50px;
+            height: 50px;
+            background: black;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -25px;
+            animation: girar 1s linear infinite;
+        }
+
+        .llanta1 {
+            left: 20px;
+        }
+
+        .llanta2 {
+            right: 20px;
+        }
+
+        .llanta:after {
+            content: "";
+            width: 15px;
+            height: 15px;
+            background: gray;
+            border-radius: 50%;
+            position: absolute;
+            top: 17px;
+            left: 17px;
+        }
+
+        /* Animaciones */
+        @keyframes girar {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes moverFondo {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../Semana11.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <div class="cielo">
+        <div class="fondo">
+            <div class="casa"></div>
+            <div class="arbol"></div>
+            <div class="casa"></div>
+            <div class="arbol"></div>
+            <div class="casa"></div>
+            <div class="arbol"></div>
+            <div class="casa"></div>
+            <div class="arbol"></div>
+            <div class="casa"></div>
+        </div>
+        <div class="carro">
+            <div class="ventana v1"></div>
+            <div class="ventana v2"></div>
+            <div class="llanta llanta1"></div>
+            <div class="llanta llanta2"></div>
+        </div>
+    </div>
+    <div class="carretera"></div>
+</body>
+
+</html>

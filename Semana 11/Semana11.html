@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semana 11 – Jonathan David Portillo Osorio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0f2340;
+            --teal: #1a7f7a;
+            --teal-lt: #22a89f;
+            --gold: #e8a832;
+            --cream: #f5f0e8;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 24px rgba(15, 35, 64, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ─────────────────────────────────────────────── */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #163452 60%, #1a4a6b 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26, 127, 122, .35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232, 168, 50, .18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 56px 32px 48px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, .65);
+            font-size: .82rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: .04em;
+            transition: color .2s;
+            z-index: 2;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 168, 50, .18);
+            border: 1px solid rgba(232, 168, 50, .45);
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            animation: fadeDown .6s ease both;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            animation: fadeDown .7s .1s ease both;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            font-size: clamp(.95rem, 2.5vw, 1.1rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, .75);
+            max-width: 520px;
+            animation: fadeDown .7s .2s ease both;
+        }
+
+        .divider-line {
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-lt), var(--gold));
+            border-radius: 2px;
+            animation: fadeDown .7s .3s ease both;
+        }
+
+        .week-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 127, 122, .22);
+            border: 1px solid rgba(34, 168, 159, .4);
+            color: var(--teal-lt);
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 999px;
+            animation: fadeDown .7s .35s ease both;
+        }
+
+        /* ── MAIN ───────────────────────────────────────────────── */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(15, 35, 64, .25), transparent);
+        }
+
+        .count-tag {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .1);
+            border: 1px solid rgba(26, 127, 122, .2);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .section-sub {
+            color: var(--gray);
+            font-size: .92rem;
+            margin-bottom: 36px;
+        }
+
+        /* ── GRID 2x2 ───────────────────────────────────────────── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        /* ── CARDS ──────────────────────────────────────────────── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(15, 35, 64, .08);
+            border-radius: 22px;
+            padding: 30px 24px 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 13px;
+            text-decoration: none;
+            color: var(--navy);
+            box-shadow: var(--shadow);
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+            animation: fadeUp .5s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-lt), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s ease;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 85% 85%, rgba(26, 127, 122, .06), transparent 70%);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 48px rgba(15, 35, 64, .17);
+            border-color: rgba(26, 127, 122, .3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: .07s
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .14s
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .21s
+        }
+
+        .card:nth-child(4) {
+            animation-delay: .28s
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--teal-lt);
+            opacity: .25;
+            line-height: 1;
+            font-weight: 700;
+            transition: opacity .2s;
+        }
+
+        .card:hover .card-num {
+            opacity: .52;
+        }
+
+        .card-icon-wrap {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(26, 127, 122, .12), rgba(34, 168, 159, .08));
+            border: 1px solid rgba(26, 127, 122, .18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            transition: background .2s, border-color .2s;
+        }
+
+        .card:hover .card-icon-wrap {
+            background: linear-gradient(135deg, rgba(26, 127, 122, .22), rgba(34, 168, 159, .15));
+            border-color: rgba(26, 127, 122, .35);
+        }
+
+        .card-label {
+            font-size: .68rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .08);
+            border: 1px solid rgba(26, 127, 122, .18);
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--navy);
+        }
+
+        .card-desc {
+            font-size: .86rem;
+            color: var(--gray);
+            line-height: 1.62;
+            font-weight: 300;
+            flex: 1;
+        }
+
+        /* items list */
+        .items-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: .82rem;
+            color: var(--gray);
+            line-height: 1.45;
+        }
+
+        .item-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--teal-lt);
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+
+        /* ── ANIMATION PREVIEWS ─────────────────────────────────── */
+        /* Balón rebotando */
+        .ball-preview {
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(180deg, #c8e6ff 0%, #87ceeb 60%, #8B7355 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 4px;
+            position: relative;
+        }
+
+        .ball {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff 0%, #e8a832 40%, #c47d00 100%);
+            border: 1.5px solid rgba(0, 0, 0, .15);
+            animation: ballBounce 1s cubic-bezier(.33, 0, .66, 1) infinite;
+            position: relative;
+        }
+
+        .ball-shadow {
+            position: absolute;
+            bottom: 4px;
+            width: 18px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .2);
+            animation: shadowPulse 1s ease infinite;
+        }
+
+        @keyframes ballBounce {
+            0% {
+                transform: translateY(-38px) scaleX(1) scaleY(1);
+            }
+
+            85% {
+                transform: translateY(0) scaleX(1) scaleY(1);
+            }
+
+            92% {
+                transform: translateY(0) scaleX(1.3) scaleY(.6);
+            }
+
+            100% {
+                transform: translateY(-38px) scaleX(1) scaleY(1);
+            }
+        }
+
+        @keyframes shadowPulse {
+
+            0%,
+            100% {
+                transform: scaleX(.4);
+                opacity: .2;
+            }
+
+            88% {
+                transform: scaleX(1);
+                opacity: .5;
+            }
+        }
+
+        /* Vehículo en marcha */
+        .car-preview {
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(180deg, #b8d4f0 0%, #7ab0d4 50%, #5a8a6a 68%, #4a7a5a 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: #555;
+        }
+
+        .road-line {
+            position: absolute;
+            bottom: 8px;
+            height: 3px;
+            width: 30px;
+            background: #fff;
+            border-radius: 2px;
+            animation: roadMove 0.6s linear infinite;
+        }
+
+        .road-line:nth-child(1) {
+            left: 10%;
+        }
+
+        .road-line:nth-child(2) {
+            left: 40%;
+            animation-delay: .2s;
+        }
+
+        .road-line:nth-child(3) {
+            left: 70%;
+            animation-delay: .4s;
+        }
+
+        @keyframes roadMove {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-60px);
+            }
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1.1rem;
+            animation: treeMove 2s linear infinite;
+        }
+
+        .tree:nth-child(4) {
+            left: 80%;
+            animation-delay: 0s;
+        }
+
+        .tree:nth-child(5) {
+            left: 110%;
+            animation-delay: .8s;
+        }
+
+        .tree:nth-child(6) {
+            left: 140%;
+            animation-delay: 1.6s;
+        }
+
+        @keyframes treeMove {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-200px);
+            }
+        }
+
+        .car-body {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.6rem;
+            animation: carBob .3s ease-in-out infinite alternate;
+        }
+
+        @keyframes carBob {
+            from {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            to {
+                transform: translateX(-50%) translateY(-1.5px);
+            }
+        }
+
+        /* Menú desplegable */
+        .menu-preview {
+            width: 100%;
+            background: var(--navy);
+            border-radius: 10px;
+            overflow: visible;
+            padding: 0;
+            position: relative;
+        }
+
+        .menu-bar {
+            display: flex;
+            gap: 1px;
+            background: var(--navy);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .menu-item {
+            flex: 1;
+            padding: 8px 4px;
+            text-align: center;
+            font-size: .65rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .7);
+            background: var(--navy);
+            cursor: pointer;
+            position: relative;
+            transition: background .2s, color .2s;
+        }
+
+        .menu-item:hover {
+            background: var(--teal);
+            color: var(--white);
+        }
+
+        .menu-item:hover .dropdown {
+            display: flex;
+        }
+
+        .dropdown {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 90px;
+            background: var(--white);
+            border: 1px solid rgba(15, 35, 64, .1);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+            z-index: 10;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 5px 10px;
+            font-size: .62rem;
+            color: var(--navy);
+            text-decoration: none;
+            white-space: nowrap;
+            border-bottom: 1px solid rgba(15, 35, 64, .05);
+        }
+
+        .dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown a:hover {
+            background: rgba(26, 127, 122, .08);
+            color: var(--teal);
+        }
+
+        /* Amanecer / atardecer / anochecer */
+        .sky-preview {
+            width: 100%;
+            display: flex;
+            gap: 5px;
+        }
+
+        .sky-panel {
+            flex: 1;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .sky-label {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: .55rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .sky-ground {
+            height: 12px;
+        }
+
+        .sky-sun {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+
+        /* amanecer */
+        .dawn {
+            background: linear-gradient(180deg, #ffd89b 0%, #ff9a44 50%, #ff6b35 100%);
+        }
+
+        .dawn .sky-label {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        .dawn .sky-ground {
+            background: #5a7a4a;
+        }
+
+        .dawn .sky-sun {
+            width: 14px;
+            height: 14px;
+            background: #ffe066;
+            bottom: 10px;
+            box-shadow: 0 0 8px 3px rgba(255, 220, 0, .6);
+        }
+
+        /* atardecer */
+        .dusk {
+            background: linear-gradient(180deg, #2c3e6e 0%, #c0392b 50%, #e67e22 100%);
+        }
+
+        .dusk .sky-label {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        .dusk .sky-ground {
+            background: #3d3020;
+        }
+
+        .dusk .sky-sun {
+            width: 14px;
+            height: 14px;
+            background: #ff6b35;
+            bottom: 11px;
+            box-shadow: 0 0 10px 4px rgba(255, 80, 0, .5);
+        }
+
+        /* anochecer */
+        .night {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3a 50%, #0f2340 100%);
+        }
+
+        .night .sky-label {
+            color: rgba(255, 255, 255, .6);
+        }
+
+        .night .sky-ground {
+            background: #1a1a2e;
+        }
+
+        .night-stars {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+            background-size: 12px 12px;
+            opacity: .4;
+        }
+
+        .night .sky-sun {
+            width: 10px;
+            height: 10px;
+            background: #f0f0c0;
+            bottom: 14px;
+            box-shadow: 0 0 6px 2px rgba(240, 240, 180, .4);
+            border-radius: 50%;
+        }
+
+        .card-footer {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tag {
+            font-size: .68rem;
+            font-weight: 500;
+            color: var(--navy);
+            background: rgba(15, 35, 64, .06);
+            border: 1px solid rgba(15, 35, 64, .1);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .card-arrow {
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity .2s, gap .2s;
+            flex-shrink: 0;
+        }
+
+        .card:hover .card-arrow {
+            opacity: 1;
+            gap: 8px;
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────── */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .5);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: .82rem;
+            letter-spacing: .03em;
+        }
+
+        footer strong {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 660px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 24px 18px 22px;
+            }
+
+            .back-link {
+                top: 16px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <a class="back-link" href="../index.html">← Volver al portafolio</a>
+        <div class="header-inner">
+            <div class="badge">✦ Portafolio Académico</div>
+            <div class="week-pill">📅 Semana 11</div>
+            <h1>Jonathan David<br><span>Portillo Osorio</span></h1>
+            <div class="divider-line"></div>
+            <p class="subtitle">Ejercicios de la undécima semana — Dinamismo con CSS Animations</p>
+        </div>
+    </header>
+    <!-- MAIN -->
+    <main>
+        <div class="section-header">
+            <h2 class="section-title">Ejercicios</h2>
+            <span class="count-tag">4 ejercicios</span>
+        </div>
+        <p class="section-sub">Selecciona un ejercicio para acceder a su contenido.</p>
+        <div class="grid">
+            <!-- ── Ejercicio 1 ── -->
+            <a class="card" href="../Semana 11/Ejercicios 11/Practica1.html">
+                <div class="card-header">
+                    <span class="card-num">01</span>
+                    <div class="card-icon-wrap">⚽</div>
+                </div>
+                <span class="card-label">Ejercicio 1</span>
+                <span class="card-title">Balón de fútbol<br>rebotando infinito</span>
+                <p class="card-desc">Animación CSS infinita de un balón de fútbol que rebota contra el suelo, simulando
+                    la distorsión al impactar y recuperando su forma al subir.</p>
+                <div class="ball-preview">
+                    <div class="ball-shadow"></div>
+                    <div class="ball"></div>
+                </div>
+                <div class="items-list">
+                    <div class="item-row">
+                        <div class="item-dot"></div>Animación infinita con @keyframes
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Distorsión con scaleX / scaleY al chocar
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Sombra en el suelo que crece al impacto
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">@keyframes</span>
+                        <span class="tag">transform</span>
+                        <span class="tag">infinite</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- ── Ejercicio 2 ── -->
+            <a class="card" href="../Semana 11/Ejercicios 11/Practica2.html">
+                <div class="card-header">
+                    <span class="card-num">02</span>
+                    <div class="card-icon-wrap">🚗</div>
+                </div>
+                <span class="card-label">Ejercicio 2</span>
+                <span class="card-title">Vehículo en marcha<br>con escenario</span>
+                <p class="card-desc">Animación de un vehículo en movimiento: las llantas giran continuamente y al fondo
+                    se desplazan casas y árboles para simular el avance.</p>
+                <div class="car-preview">
+                    <div class="road">
+                        <div class="road-line"></div>
+                        <div class="road-line"></div>
+                        <div class="road-line"></div>
+                    </div>
+                    <div class="tree">🌲</div>
+                    <div class="tree">🏠</div>
+                    <div class="tree">🌳</div>
+                    <div class="car-body">🚗</div>
+                </div>
+                <div class="items-list">
+                    <div class="item-row">
+                        <div class="item-dot"></div>Llantas girando con rotate en @keyframes
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Casas y árboles desplazándose al fondo
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Carretera con líneas animadas en movimiento
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">@keyframes</span>
+                        <span class="tag">rotate</span>
+                        <span class="tag">translateX</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- ── Ejercicio 3 ── -->
+            <a class="card" href="../Semana 11/Ejercicios 11/Practica3.html">
+                <div class="card-header">
+                    <span class="card-num">03</span>
+                    <div class="card-icon-wrap">📋</div>
+                </div>
+                <span class="card-label">Ejercicio 3</span>
+                <span class="card-title">Menú horizontal<br>con submenú hover</span>
+                <p class="card-desc">Menú de navegación horizontal en CSS puro. Al pasar el cursor sobre cada opción se
+                    despliegan sus enlaces respectivos sin necesidad de JavaScript.</p>
+                <div class="menu-preview">
+                    <div class="menu-bar">
+                        <div class="menu-item">Inicio
+                            <div class="dropdown">
+                                <a href="#">Principal</a>
+                                <a href="#">Novedades</a>
+                            </div>
+                        </div>
+                        <div class="menu-item">Productos
+                            <div class="dropdown">
+                                <a href="#">Categoría 1</a>
+                                <a href="#">Categoría 2</a>
+                                <a href="#">Categoría 3</a>
+                            </div>
+                        </div>
+                        <div class="menu-item">Servicios
+                            <div class="dropdown">
+                                <a href="#">Opción A</a>
+                                <a href="#">Opción B</a>
+                            </div>
+                        </div>
+                        <div class="menu-item">Contacto
+                            <div class="dropdown">
+                                <a href="#">Formulario</a>
+                                <a href="#">Ubicación</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="items-list">
+                    <div class="item-row">
+                        <div class="item-dot"></div>Menú horizontal con ítems en línea
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Submenús que aparecen al hacer hover con CSS puro
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Sin JavaScript — solo :hover y display/visibility
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">:hover</span>
+                        <span class="tag">dropdown</span>
+                        <span class="tag">CSS puro</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- ── Ejercicio 4 ── -->
+            <a class="card" href="../Semana 11/Ejercicios 11/Practica4.html">
+                <div class="card-header">
+                    <span class="card-num">04</span>
+                    <div class="card-icon-wrap">🌅</div>
+                </div>
+                <span class="card-label">Ejercicio 4</span>
+                <span class="card-title">Amanecer, atardecer<br>y anochecer</span>
+                <p class="card-desc">Página web que visualiza las tres etapas del día mediante animaciones CSS: cielo
+                    degradado, posición del sol/luna y cambios de color del entorno.</p>
+                <div class="sky-preview">
+                    <div class="sky-panel dawn">
+                        <span class="sky-label">Amanecer</span>
+                        <div class="sky-sun"></div>
+                        <div class="sky-ground"></div>
+                    </div>
+                    <div class="sky-panel dusk">
+                        <span class="sky-label">Atardecer</span>
+                        <div class="sky-sun"></div>
+                        <div class="sky-ground"></div>
+                    </div>
+                    <div class="sky-panel night">
+                        <span class="sky-label">Anochecer</span>
+                        <div class="night-stars"></div>
+                        <div class="sky-sun"></div>
+                        <div class="sky-ground"></div>
+                    </div>
+                </div>
+                <div class="items-list">
+                    <div class="item-row">
+                        <div class="item-dot"></div>Gradientes de cielo para cada momento del día
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Sol y luna animados con @keyframes y translateY
+                    </div>
+                    <div class="item-row">
+                        <div class="item-dot"></div>Estrellas visibles en la etapa de anochecer
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">gradient</span>
+                        <span class="tag">@keyframes</span>
+                        <span class="tag">animation</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <strong>Jonathan David Portillo Osorio</strong> &nbsp;·&nbsp; Diseño de Páginas Web &nbsp;·&nbsp; Semana 11
+        &nbsp;·&nbsp; © 2026
+    </footer>
+</body>
+
+</html>

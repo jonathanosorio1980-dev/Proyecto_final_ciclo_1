@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Acumulador de Dinero</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function acumularDinero() {
+            let total = 0;
+            let respuesta = "s";
+            while (respuesta.toLowerCase() == "s") {
+                let monto = parseFloat(
+                    prompt("Ingrese una cantidad de dinero:")
+                );
+                total = total + monto;
+                respuesta = prompt(
+                    "¿Desea ingresar otro monto? (s/n)"
+                );
+            }
+            alert("Total acumulado: $" + total.toFixed(2));
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <h1>Acumulador de Dinero</h1>
+    <p>
+        Presione el botón para comenzar a ingresar montos.
+    </p>
+    <button onclick="acumularDinero()">
+        Iniciar
+    </button>
+</body>
+
+</html>

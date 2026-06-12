@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tabla con Imágenes y Enlaces</title>
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        td {
+            border: 2px solid black;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        /* Imagen 1 */
+        .img1 {
+            width: 180px;
+            height: 120px;
+            border: 5px solid red;
+            border-radius: 20px;
+            padding: 5px;
+            opacity: 0.9;
+        }
+
+        /* Imagen 2 */
+        .img2 {
+            width: 180px;
+            height: 120px;
+            border: 5px dashed blue;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 5px 5px 10px gray;
+        }
+
+        /* Imagen 3 */
+        .img3 {
+            width: 180px;
+            height: 120px;
+            border: 4px double green;
+            border-radius: 15px;
+            margin: 10px;
+            opacity: 0.8;
+        }
+
+        /* Imagen 4 */
+        .img4 {
+            width: 180px;
+            height: 120px;
+            border: 5px groove purple;
+            border-radius: 25px;
+            padding: 8px;
+            box-shadow: 3px 3px 8px black;
+        }
+
+        /* Imagen 5 */
+        .img5 {
+            width: 180px;
+            height: 120px;
+            border: 5px solid orange;
+            border-radius: 10px;
+            margin: 5px;
+            opacity: 0.7;
+        }
+
+        .boton {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Semana8.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <h1>Imágenes con Enlaces</h1>
+    <table>
+        <tr>
+            <td>
+                <a href="https://www.google.com" target="_blank">
+                    <img class="img1" src="https://picsum.photos/id/1015/300/200">
+                </a>
+                <p>Google</p>
+            </td>
+            <td>
+                <a href="https://www.youtube.com" target="_blank">
+                    <img class="img2" src="https://picsum.photos/id/1025/300/200">
+                </a>
+                <p>YouTube</p>
+            </td>
+            <td>
+                <a href="https://www.instagram.com" target="_blank">
+                    <img class="img3" src="https://picsum.photos/id/1040/300/200">
+                </a>
+                <p>Instagram</p>
+            </td>
+            <td>
+                <a href="https://www.github.com" target="_blank">
+                    <img class="img4" src="https://picsum.photos/id/1060/300/200">
+                </a>
+                <p>GitHub</p>
+            </td>
+            <td>
+                <a href="https://www.spotify.com" target="_blank">
+                    <img class="img5" src="https://picsum.photos/id/1080/300/200">
+                </a>
+                <p>Spotify</p>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Interés Simple</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 400px;
+            margin: auto;
+            margin-top: 100px;
+            background-color: white;
+            padding: 20px;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function calcularInteres() {
+            let capital =
+                parseFloat(document.getElementById("capital").value);
+            let tasa = 0.06;
+            let tiempo = 4;
+            let interes = capital * tasa * tiempo;
+            let capitalFinal = capital + interes;
+            document.getElementById("interes").value =
+                interes.toFixed(2);
+            document.getElementById("capitalFinal").value =
+                capitalFinal.toFixed(2);
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <fieldset>
+        <h1>Interés Simple</h1>
+        <label>Capital Inicial:</label><br>
+        <input type="number" id="capital" placeholder="Ingrese el capital">
+        <br>
+        <button onclick="calcularInteres()">
+            Calcular
+        </button>
+        <br><br>
+        <label>Interés Ganado:</label><br>
+        <input type="text" id="interes" readonly>
+        <br>
+        <label>Capital Final después de 4 años:</label><br>
+        <input type="text" id="capitalFinal" readonly>
+    </fieldset>
+</body>
+
+</html>

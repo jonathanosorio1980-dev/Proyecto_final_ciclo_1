@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tabla de Registros</title>
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        /* Título */
+        h1 {
+            text-align: center;
+            font-family: Georgia;
+            text-decoration: underline;
+            font-style: italic;
+            font-weight: bold;
+            color: darkblue;
+        }
+
+        /* Tabla centrada */
+        table {
+            margin: auto;
+            width: 80%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid black;
+        }
+
+        /* Encabezados */
+        th {
+            background-color: darkblue;
+            color: white;
+            font-family: Verdana;
+        }
+
+        /* Fila 1 */
+        .fila1 {
+            background-color: white;
+            color: darkgray;
+            font-family: Courier New;
+        }
+
+        /* Fila 2 */
+        .fila2 {
+            background-color: lightgray;
+            color: black;
+            font-family: Tahoma;
+        }
+
+        /* Fila 3 */
+        .fila3 {
+            background-color: white;
+            color: darkgray;
+            font-family: Garamond;
+        }
+
+        /* Fila 4 */
+        .fila4 {
+            background-color: lightgray;
+            color: black;
+            font-family: Comic Sans MS;
+        }
+
+        .boton {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Semana8.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <h1>Tabla de Registros</h1>
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Edad</th>
+            <th>Email</th>
+            <th>N# Celular</th>
+        </tr>
+        <tr class="fila1">
+            <td>Jonathan</td>
+            <td>Portillo</td>
+            <td>21</td>
+            <td>jonathan@gmail.com</td>
+            <td>7777-1111</td>
+        </tr>
+        <tr class="fila2">
+            <td>María</td>
+            <td>López</td>
+            <td>22</td>
+            <td>maria@gmail.com</td>
+            <td>7777-2222</td>
+        </tr>
+        <tr class="fila3">
+            <td>Carlos</td>
+            <td>Martínez</td>
+            <td>20</td>
+            <td>carlos@gmail.com</td>
+            <td>7777-3333</td>
+        </tr>
+        <tr class="fila4">
+            <td>Ana</td>
+            <td>Gómez</td>
+            <td>23</td>
+            <td>ana@gmail.com</td>
+            <td>7777-4444</td>
+        </tr>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Validado</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        fieldset {
+            width: 500px;
+            margin: auto;
+            background-color: white;
+            border: 5px solid black;
+            padding: 20px;
+        }
+
+        input,
+        select {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            width: 250px;
+            padding: 5px;
+        }
+
+        .radio {
+            width: auto;
+        }
+
+        .boton {
+            width: auto;
+            padding: 8px 15px;
+        }
+
+        .volver {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .volver:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Semana7.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <form>
+        <fieldset>
+            <legend>Datos Personales</legend>
+            <label>Nombre</label><br>
+            <input type="text" required>
+            <br>
+            <label>Apellido</label><br>
+            <input type="text" required>
+            <br>
+            <label>Dirección</label><br>
+            <input type="text" required>
+            <br>
+            <label>Fotografía</label><br>
+            <input type="file" required>
+            <br>
+            <label>Sexo</label><br>
+            <input class="radio" type="radio" name="sexo" required>
+            Hombre
+            <br>
+            <input class="radio" type="radio" name="sexo">
+            Mujer
+            <br><br>
+            <label>Estado Civil</label><br>
+            <select required>
+                <option value="">--Seleccionar--</option>
+                <option>Soltero</option>
+                <option>Casado</option>
+                <option>Divorciado</option>
+            </select>
+            <br><br>
+            <input class="boton" type="submit" value="Aceptar">
+            <input class="boton" type="reset" value="Restablecer">
+        </fieldset>
+    </form>
+</body>
+
+</html>

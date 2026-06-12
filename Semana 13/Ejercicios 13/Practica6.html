@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Herencia por Hijo</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 450px;
+            margin: auto;
+            margin-top: 100px;
+            background-color: white;
+            padding: 20px;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            color: darkblue;
+        }
+    </style>
+    <script>
+        function calcularHerencia() {
+            let fortuna =
+                parseFloat(document.getElementById("fortuna").value);
+            let hijos =
+                parseInt(document.getElementById("hijos").value);
+            if (hijos <= 0) {
+                alert("La cantidad de hijos debe ser mayor que cero.");
+                return;
+            }
+            let herencia = fortuna / hijos;
+            document.getElementById("resultado").innerHTML =
+                "Cada hijo recibirá: $" +
+                herencia.toFixed(2);
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <fieldset>
+        <h1>Cálculo de Herencia</h1>
+        <label>Monto de la Fortuna:</label><br>
+        <input type="number" id="fortuna" placeholder="Ingrese la fortuna">
+        <br>
+        <label>Cantidad de Hijos:</label><br>
+        <input type="number" id="hijos" placeholder="Ingrese la cantidad de hijos">
+        <br>
+        <button onclick="calcularHerencia()">
+            Calcular Herencia
+        </button>
+        <div id="resultado" class="resultado"></div>
+    </fieldset>
+</body>
+
+</html>

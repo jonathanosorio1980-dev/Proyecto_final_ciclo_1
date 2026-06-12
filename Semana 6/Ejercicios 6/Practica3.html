@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 3 – Semana 6 – Jonathan David Portillo Osorio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0f2340;
+            --teal: #1a7f7a;
+            --teal-lt: #22a89f;
+            --gold: #e8a832;
+            --cream: #f5f0e8;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 24px rgba(15, 35, 64, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ─────────────────────────────────────────────── */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #163452 60%, #1a4a6b 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26, 127, 122, .35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232, 168, 50, .18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 56px 32px 48px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, .65);
+            font-size: .82rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: .04em;
+            transition: color .2s;
+            z-index: 2;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 168, 50, .18);
+            border: 1px solid rgba(232, 168, 50, .45);
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            animation: fadeDown .6s ease both;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+            line-height: 1.15;
+            animation: fadeDown .7s .1s ease both;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            font-size: clamp(.9rem, 2.5vw, 1.05rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, .75);
+            max-width: 520px;
+            animation: fadeDown .7s .2s ease both;
+        }
+
+        .divider-line {
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-lt), var(--gold));
+            border-radius: 2px;
+            animation: fadeDown .7s .3s ease both;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .75rem;
+            color: rgba(255, 255, 255, .5);
+            animation: fadeDown .7s .35s ease both;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, .85);
+            font-weight: 500;
+        }
+
+        .breadcrumb-sep {
+            opacity: .4;
+        }
+
+        /* ── MAIN ───────────────────────────────────────────────── */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(15, 35, 64, .25), transparent);
+        }
+
+        .count-tag {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .1);
+            border: 1px solid rgba(26, 127, 122, .2);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .section-sub {
+            color: var(--gray);
+            font-size: .92rem;
+            margin-bottom: 36px;
+        }
+
+        /* ── GRIDS ──────────────────────────────────────────────── */
+        .grid-top {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .grid-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        /* ── CARDS ──────────────────────────────────────────────── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(15, 35, 64, .08);
+            border-radius: 20px;
+            padding: 28px 22px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--navy);
+            box-shadow: var(--shadow);
+            animation: fadeUp .5s ease both;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow .22s ease, border-color .22s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-lt), var(--gold));
+        }
+
+        .card:hover {
+            box-shadow: 0 18px 48px rgba(15, 35, 64, .17);
+            border-color: rgba(26, 127, 122, .3);
+        }
+
+        .card:nth-child(1) {
+            animation-delay: .06s
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .12s
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .18s
+        }
+
+        .grid-bottom .card:nth-child(1) {
+            animation-delay: .24s
+        }
+
+        .grid-bottom .card:nth-child(2) {
+            animation-delay: .30s
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--teal-lt);
+            opacity: .25;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .card-icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(26, 127, 122, .12), rgba(34, 168, 159, .08));
+            border: 1px solid rgba(26, 127, 122, .18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-label {
+            font-size: .67rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .08);
+            border: 1px solid rgba(26, 127, 122, .18);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--navy);
+        }
+
+        .card-desc {
+            font-size: .83rem;
+            color: var(--gray);
+            line-height: 1.58;
+            font-weight: 300;
+        }
+
+        /* ── REAL FORM STYLES ───────────────────────────────────── */
+        .real-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(15, 35, 64, .03);
+            border: 1px solid rgba(15, 35, 64, .09);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .f-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .f-row label {
+            font-size: .7rem;
+            font-weight: 500;
+            color: var(--navy);
+            letter-spacing: .02em;
+        }
+
+        .f-row input[type="text"],
+        .f-row input[type="email"],
+        .f-row input[type="password"],
+        .f-row input[type="tel"],
+        .f-row input[type="number"],
+        .f-row input[type="date"],
+        .f-row input[type="file"],
+        .f-row select,
+        .f-row textarea {
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .78rem;
+            color: var(--navy);
+            background: var(--white);
+            border: 1px solid rgba(15, 35, 64, .18);
+            border-radius: 7px;
+            padding: 6px 10px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .f-row input:focus,
+        .f-row select:focus,
+        .f-row textarea:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(26, 127, 122, .12);
+        }
+
+        .f-row textarea {
+            resize: vertical;
+            min-height: 52px;
+        }
+
+        .f-radio-group,
+        .f-check-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 4px 0;
+        }
+
+        .f-radio-group label,
+        .f-check-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .75rem;
+            font-weight: 400;
+            color: var(--gray);
+            cursor: pointer;
+            letter-spacing: 0;
+        }
+
+        .f-radio-group input,
+        .f-check-group input {
+            accent-color: var(--teal);
+            cursor: pointer;
+        }
+
+        .f-submit {
+            margin-top: 4px;
+            align-self: flex-start;
+            background: var(--navy);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .78rem;
+            font-weight: 500;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+        }
+
+        .f-submit:hover {
+            background: var(--teal);
+            transform: translateY(-1px);
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 2px;
+        }
+
+        .tag {
+            font-size: .67rem;
+            font-weight: 500;
+            color: var(--navy);
+            background: rgba(15, 35, 64, .06);
+            border: 1px solid rgba(15, 35, 64, .1);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────── */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .5);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: .82rem;
+            letter-spacing: .03em;
+        }
+
+        footer strong {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .grid-top {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-bottom {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 22px 16px 20px;
+            }
+
+            .back-link {
+                top: 16px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <a class="back-link" href="../Semana6.html">← Volver a Semana 6</a>
+        <div class="header-inner">
+            <div class="badge">✦ Portafolio Académico</div>
+            <div class="breadcrumb">
+                Semana 6 <span class="breadcrumb-sep">›</span> <span>Ejercicio 3</span>
+            </div>
+            <h1>Formularios en Línea<br><span>Rediseñados</span></h1>
+            <div class="divider-line"></div>
+            <p class="subtitle">Cinco formularios reales buscados en línea y rediseñados aplicando lo aprendido en clase
+            </p>
+        </div>
+    </header>
+    <!-- MAIN -->
+    <main>
+        <div class="section-header">
+            <h2 class="section-title">Formularios</h2>
+            <span class="count-tag">5 formularios</span>
+        </div>
+        <p class="section-sub">Completa los campos de cada formulario.</p>
+        <!-- Fila superior: 3 -->
+        <div class="grid-top">
+            <!-- ── FORMULARIO 1: Usuario ── -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-num">01</span>
+                    <div class="card-icon-wrap">👤</div>
+                </div>
+                <span class="card-label">Formulario 1</span>
+                <span class="card-title">Registro de<br>Usuario</span>
+                <p class="card-desc">Creación de cuenta con datos personales y acceso.</p>
+                <div class="real-form">
+                    <div class="f-row">
+                        <label for="u-nombre">Nombre</label>
+                        <input type="text" id="u-nombre" placeholder="Tu nombre">
+                    </div>
+                    <div class="f-row">
+                        <label for="u-apellido">Apellido</label>
+                        <input type="text" id="u-apellido" placeholder="Tu apellido">
+                    </div>
+                    <div class="f-row">
+                        <label for="u-usuario">Usuario</label>
+                        <input type="text" id="u-usuario" placeholder="Nombre de usuario">
+                    </div>
+                    <div class="f-row">
+                        <label for="u-correo">Correo electrónico</label>
+                        <input type="email" id="u-correo" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="f-row">
+                        <label for="u-pass">Contraseña</label>
+                        <input type="password" id="u-pass" placeholder="••••••••">
+                    </div>
+                    <div class="f-row">
+                        <label for="u-tel">Teléfono</label>
+                        <input type="tel" id="u-tel" placeholder="0000-0000">
+                    </div>
+                    <div class="f-row">
+                        <label for="u-pais">País</label>
+                        <select id="u-pais">
+                            <option value="">Seleccionar...</option>
+                            <option>El Salvador</option>
+                            <option>Guatemala</option>
+                            <option>Honduras</option>
+                            <option>México</option>
+                            <option>Costa Rica</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label>Género</label>
+                        <div class="f-radio-group">
+                            <label><input type="radio" name="u-genero" value="hombre"> Hombre</label>
+                            <label><input type="radio" name="u-genero" value="mujer"> Mujer</label>
+                            <label><input type="radio" name="u-genero" value="otro"> Otro</label>
+                        </div>
+                    </div>
+                    <button class="f-submit">Crear cuenta</button>
+                </div>
+                <div class="card-tags">
+                    <span class="tag">input</span>
+                    <span class="tag">password</span>
+                    <span class="tag">select</span>
+                    <span class="tag">radio</span>
+                </div>
+            </div>
+            <!-- ── FORMULARIO 2: Empleo ── -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-num">02</span>
+                    <div class="card-icon-wrap">💼</div>
+                </div>
+                <span class="card-label">Formulario 2</span>
+                <span class="card-title">Solicitud de<br>Empleo</span>
+                <p class="card-desc">Postulación laboral con experiencia, educación y CV.</p>
+                <div class="real-form">
+                    <div class="f-row">
+                        <label for="e-nombre">Nombre completo</label>
+                        <input type="text" id="e-nombre" placeholder="Nombre y apellido">
+                    </div>
+                    <div class="f-row">
+                        <label for="e-correo">Correo electrónico</label>
+                        <input type="email" id="e-correo" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="f-row">
+                        <label for="e-tel">Teléfono</label>
+                        <input type="tel" id="e-tel" placeholder="0000-0000">
+                    </div>
+                    <div class="f-row">
+                        <label for="e-puesto">Puesto deseado</label>
+                        <select id="e-puesto">
+                            <option value="">Seleccionar...</option>
+                            <option>Desarrollador Web</option>
+                            <option>Diseñador UI/UX</option>
+                            <option>Analista de Sistemas</option>
+                            <option>Administrador de Redes</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label for="e-educacion">Nivel educativo</label>
+                        <select id="e-educacion">
+                            <option value="">Seleccionar...</option>
+                            <option>Bachillerato</option>
+                            <option>Técnico</option>
+                            <option>Licenciatura</option>
+                            <option>Maestría</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label>Experiencia</label>
+                        <div class="f-radio-group">
+                            <label><input type="radio" name="e-exp" value="1"> Sin experiencia</label>
+                            <label><input type="radio" name="e-exp" value="2"> 1–3 años</label>
+                            <label><input type="radio" name="e-exp" value="3"> 3–5 años</label>
+                            <label><input type="radio" name="e-exp" value="4"> +5 años</label>
+                        </div>
+                    </div>
+                    <div class="f-row">
+                        <label for="e-salario">Salario esperado ($)</label>
+                        <input type="number" id="e-salario" placeholder="Ej: 800">
+                    </div>
+                    <div class="f-row">
+                        <label for="e-cv">Adjuntar CV</label>
+                        <input type="file" id="e-cv" accept=".pdf,.doc,.docx">
+                    </div>
+                    <button class="f-submit">Postularme</button>
+                </div>
+                <div class="card-tags">
+                    <span class="tag">radio</span>
+                    <span class="tag">select</span>
+                    <span class="tag">file</span>
+                    <span class="tag">number</span>
+                </div>
+            </div>
+            <!-- ── FORMULARIO 3: Música ── -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-num">03</span>
+                    <div class="card-icon-wrap">🎵</div>
+                </div>
+                <span class="card-label">Formulario 3</span>
+                <span class="card-title">Registro<br>Musical</span>
+                <p class="card-desc">Registro de artistas o bandas con géneros y trayectoria.</p>
+                <div class="real-form">
+                    <div class="f-row">
+                        <label for="m-artista">Nombre artístico</label>
+                        <input type="text" id="m-artista" placeholder="Nombre artístico">
+                    </div>
+                    <div class="f-row">
+                        <label for="m-real">Nombre real</label>
+                        <input type="text" id="m-real" placeholder="Nombre completo">
+                    </div>
+                    <div class="f-row">
+                        <label for="m-correo">Correo electrónico</label>
+                        <input type="email" id="m-correo" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="f-row">
+                        <label for="m-pais">País de origen</label>
+                        <select id="m-pais">
+                            <option value="">Seleccionar...</option>
+                            <option>El Salvador</option>
+                            <option>Guatemala</option>
+                            <option>Honduras</option>
+                            <option>México</option>
+                            <option>Argentina</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label>Género musical</label>
+                        <div class="f-check-group">
+                            <label><input type="checkbox" name="m-genero" value="pop"> Pop</label>
+                            <label><input type="checkbox" name="m-genero" value="rock"> Rock</label>
+                            <label><input type="checkbox" name="m-genero" value="jazz"> Jazz</label>
+                            <label><input type="checkbox" name="m-genero" value="latin"> Latino</label>
+                            <label><input type="checkbox" name="m-genero" value="electronica"> Electrónica</label>
+                        </div>
+                    </div>
+                    <div class="f-row">
+                        <label>Tipo</label>
+                        <div class="f-radio-group">
+                            <label><input type="radio" name="m-tipo" value="solista"> Solista</label>
+                            <label><input type="radio" name="m-tipo" value="banda"> Banda</label>
+                            <label><input type="radio" name="m-tipo" value="dueto"> Dueto</label>
+                        </div>
+                    </div>
+                    <div class="f-row">
+                        <label for="m-trayectoria">Años de trayectoria</label>
+                        <select id="m-trayectoria">
+                            <option value="">Seleccionar...</option>
+                            <option>Menos de 1 año</option>
+                            <option>1–3 años</option>
+                            <option>3–5 años</option>
+                            <option>Más de 5 años</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label for="m-foto">Foto de perfil</label>
+                        <input type="file" id="m-foto" accept="image/*">
+                    </div>
+                    <div class="f-row">
+                        <label for="m-bio">Biografía</label>
+                        <textarea id="m-bio" placeholder="Escribe una breve biografía..."></textarea>
+                    </div>
+                    <button class="f-submit">Registrar</button>
+                </div>
+                <div class="card-tags">
+                    <span class="tag">checkbox</span>
+                    <span class="tag">radio</span>
+                    <span class="tag">textarea</span>
+                    <span class="tag">file</span>
+                </div>
+            </div>
+        </div>
+        <!-- Fila inferior: 2 centradas -->
+        <div class="grid-bottom">
+            <!-- ── FORMULARIO 4: Hotel ── -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-num">04</span>
+                    <div class="card-icon-wrap">🏨</div>
+                </div>
+                <span class="card-label">Formulario 4</span>
+                <span class="card-title">Reserva de<br>Hotel</span>
+                <p class="card-desc">Reservación hotelera con fechas, habitación y servicios adicionales.</p>
+                <div class="real-form">
+                    <div class="f-row">
+                        <label for="h-huesped">Nombre del huésped</label>
+                        <input type="text" id="h-huesped" placeholder="Nombre completo">
+                    </div>
+                    <div class="f-row">
+                        <label for="h-correo">Correo electrónico</label>
+                        <input type="email" id="h-correo" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="f-row">
+                        <label for="h-tel">Teléfono</label>
+                        <input type="tel" id="h-tel" placeholder="0000-0000">
+                    </div>
+                    <div class="f-row">
+                        <label for="h-checkin">Fecha de check-in</label>
+                        <input type="date" id="h-checkin">
+                    </div>
+                    <div class="f-row">
+                        <label for="h-checkout">Fecha de check-out</label>
+                        <input type="date" id="h-checkout">
+                    </div>
+                    <div class="f-row">
+                        <label for="h-huespedes">Número de huéspedes</label>
+                        <select id="h-huespedes">
+                            <option value="">Seleccionar...</option>
+                            <option>1 persona</option>
+                            <option>2 personas</option>
+                            <option>3 personas</option>
+                            <option>4 personas</option>
+                            <option>Más de 4</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label for="h-habitacion">Tipo de habitación</label>
+                        <select id="h-habitacion">
+                            <option value="">Seleccionar...</option>
+                            <option>Sencilla</option>
+                            <option>Doble</option>
+                            <option>Suite</option>
+                            <option>Suite presidencial</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label>Servicios adicionales</label>
+                        <div class="f-check-group">
+                            <label><input type="checkbox" name="h-serv" value="desayuno"> Desayuno</label>
+                            <label><input type="checkbox" name="h-serv" value="piscina"> Piscina</label>
+                            <label><input type="checkbox" name="h-serv" value="spa"> Spa</label>
+                            <label><input type="checkbox" name="h-serv" value="parking"> Parking</label>
+                        </div>
+                    </div>
+                    <div class="f-row">
+                        <label for="h-comentarios">Comentarios especiales</label>
+                        <textarea id="h-comentarios" placeholder="Peticiones especiales, alergias, etc."></textarea>
+                    </div>
+                    <button class="f-submit">Reservar</button>
+                </div>
+                <div class="card-tags">
+                    <span class="tag">date</span>
+                    <span class="tag">select</span>
+                    <span class="tag">checkbox</span>
+                    <span class="tag">textarea</span>
+                </div>
+            </div>
+            <!-- ── FORMULARIO 5: Deporte ── -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-num">05</span>
+                    <div class="card-icon-wrap">⚽</div>
+                </div>
+                <span class="card-label">Formulario 5</span>
+                <span class="card-title">Registro<br>Deportivo</span>
+                <p class="card-desc">Inscripción a torneos o ligas deportivas con datos del atleta.</p>
+                <div class="real-form">
+                    <div class="f-row">
+                        <label for="d-nombre">Nombre</label>
+                        <input type="text" id="d-nombre" placeholder="Tu nombre">
+                    </div>
+                    <div class="f-row">
+                        <label for="d-apellido">Apellido</label>
+                        <input type="text" id="d-apellido" placeholder="Tu apellido">
+                    </div>
+                    <div class="f-row">
+                        <label for="d-edad">Edad</label>
+                        <input type="number" id="d-edad" placeholder="Ej: 22" min="5" max="99">
+                    </div>
+                    <div class="f-row">
+                        <label for="d-correo">Correo electrónico</label>
+                        <input type="email" id="d-correo" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="f-row">
+                        <label for="d-deporte">Deporte</label>
+                        <select id="d-deporte">
+                            <option value="">Seleccionar...</option>
+                            <option>Fútbol</option>
+                            <option>Baloncesto</option>
+                            <option>Natación</option>
+                            <option>Atletismo</option>
+                            <option>Voleibol</option>
+                            <option>Tenis</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label>Categoría</label>
+                        <div class="f-radio-group">
+                            <label><input type="radio" name="d-cat" value="junior"> Junior</label>
+                            <label><input type="radio" name="d-cat" value="senior"> Senior</label>
+                            <label><input type="radio" name="d-cat" value="master"> Master</label>
+                        </div>
+                    </div>
+                    <div class="f-row">
+                        <label for="d-nivel">Nivel</label>
+                        <select id="d-nivel">
+                            <option value="">Seleccionar...</option>
+                            <option>Aficionado</option>
+                            <option>Amateur</option>
+                            <option>Semi-profesional</option>
+                            <option>Profesional</option>
+                        </select>
+                    </div>
+                    <div class="f-row">
+                        <label for="d-equipo">Nombre del equipo</label>
+                        <input type="text" id="d-equipo" placeholder="Nombre del equipo o club">
+                    </div>
+                    <div class="f-row">
+                        <label for="d-foto">Foto del atleta</label>
+                        <input type="file" id="d-foto" accept="image/*">
+                    </div>
+                    <button class="f-submit">Inscribirme</button>
+                </div>
+                <div class="card-tags">
+                    <span class="tag">select</span>
+                    <span class="tag">radio</span>
+                    <span class="tag">number</span>
+                    <span class="tag">file</span>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <strong>Jonathan David Portillo Osorio</strong> &nbsp;·&nbsp; Diseño de Páginas Web &nbsp;·&nbsp; Semana 6 ·
+        Ejercicio 3 &nbsp;·&nbsp; © 2026
+    </footer>
+</body>
+
+</html>

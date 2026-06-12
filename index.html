@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prácticas en Diseño Web - Jonathan David Portillo Osorio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0f2340;
+            --teal: #1a7f7a;
+            --teal-lt: #22a89f;
+            --gold: #e8a832;
+            --cream: #f5f0e8;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 24px rgba(15, 35, 64, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ─────────────────────────────────────────────── */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #163452 60%, #1a4a6b 100%);
+            color: var(--white);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26, 127, 122, .35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232, 168, 50, .18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 64px 32px 56px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 168, 50, .18);
+            border: 1px solid rgba(232, 168, 50, .45);
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            animation: fadeDown .6s ease both;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            animation: fadeDown .7s .1s ease both;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, .75);
+            max-width: 560px;
+            animation: fadeDown .7s .2s ease both;
+        }
+
+        .divider-line {
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-lt), var(--gold));
+            border-radius: 2px;
+            animation: fadeDown .7s .3s ease both;
+        }
+
+        /* ── MAIN SECTION ───────────────────────────────────────── */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 24px 80px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--navy);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(15, 35, 64, .2), transparent);
+        }
+
+        .section-sub {
+            color: var(--gray);
+            font-size: .95rem;
+            margin-bottom: 40px;
+        }
+
+        /* ── GRID ───────────────────────────────────────────────── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* ── CARDS ──────────────────────────────────────────────── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(15, 35, 64, .08);
+            border-radius: 16px;
+            padding: 28px 22px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            box-shadow: var(--shadow);
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+            animation: fadeUp .5s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 36px rgba(15, 35, 64, .15);
+            border-color: rgba(26, 127, 122, .3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* stagger delays */
+        .card:nth-child(1) {
+            animation-delay: .05s
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .10s
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .15s
+        }
+
+        .card:nth-child(4) {
+            animation-delay: .20s
+        }
+
+        .card:nth-child(5) {
+            animation-delay: .25s
+        }
+
+        .card:nth-child(6) {
+            animation-delay: .30s
+        }
+
+        .card:nth-child(7) {
+            animation-delay: .35s
+        }
+
+        .card:nth-child(8) {
+            animation-delay: .40s
+        }
+
+        .card:nth-child(9) {
+            animation-delay: .45s
+        }
+
+        .card:nth-child(10) {
+            animation-delay: .50s
+        }
+
+        .card:nth-child(11) {
+            animation-delay: .55s
+        }
+
+        .card:nth-child(12) {
+            animation-delay: .60s
+        }
+
+        .card:nth-child(13) {
+            animation-delay: .65s
+        }
+
+        .card:nth-child(14) {
+            animation-delay: .70s
+        }
+
+        .card:nth-child(15) {
+            animation-delay: .75s
+        }
+
+        .card:nth-child(16) {
+            animation-delay: .80s
+        }
+
+        .card-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--teal-lt);
+            opacity: .35;
+            line-height: 1;
+            font-weight: 700;
+            transition: opacity .2s;
+        }
+
+        .card:hover .card-num {
+            opacity: .6;
+        }
+
+        .card-icon {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .card-title {
+            font-size: .95rem;
+            font-weight: 500;
+            line-height: 1.35;
+            color: var(--navy);
+        }
+
+        .card-arrow {
+            margin-top: auto;
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity .2s, gap .2s;
+        }
+
+        .card:hover .card-arrow {
+            opacity: 1;
+            gap: 8px;
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────── */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .5);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: .82rem;
+            letter-spacing: .03em;
+        }
+
+        footer strong {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        /* ── KEYFRAMES ──────────────────────────────────────────── */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────────────────── */
+        @media (max-width: 540px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            .card {
+                padding: 20px 16px 18px;
+            }
+
+            .card-num {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="badge">✦ Portafolio Académico</div>
+            <h1>Jonathan David<br><span>Portillo Osorio</span></h1>
+            <div class="divider-line"></div>
+            <p class="subtitle">Mis Prácticas en Diseño de Páginas Web</p>
+        </div>
+    </header>
+    <!-- MAIN -->
+    <main>
+        <h2 class="section-title">Prácticas</h2>
+        <p class="section-sub">Selecciona una práctica para acceder a su contenido.</p>
+        <div class="grid">
+            <a class="card" href="./Semana 1/Semana1.html">
+                <span class="card-num">01</span>
+                <span class="card-icon">🏗️</span>
+                <span class="card-title">Práctica 1<br>Etiquetas HTML</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 2/Semana2.html">
+                <span class="card-num">02</span>
+                <span class="card-icon">🎨</span>
+                <span class="card-title">Práctica 2<br>Etiquetas basicas</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 3/Semana3.html">
+                <span class="card-num">03</span>
+                <span class="card-icon">📐</span>
+                <span class="card-title">Práctica 3<br>Estructura de archivos y carpetas</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 4/Semana4.html">
+                <span class="card-num">04</span>
+                <span class="card-icon">🗂️</span>
+                <span class="card-title">Práctica 4<br>Tablas</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 5/Semana5.html">
+                <span class="card-num">05</span>
+                <span class="card-icon">🔗</span>
+                <span class="card-title">Práctica 5<br>Examen</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 6/Semana6.html">
+                <span class="card-num">06</span>
+                <span class="card-icon">🖼️</span>
+                <span class="card-title">Práctica 6<br>Formularios básicos Parte 1</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 7/Semana7.html">
+                <span class="card-num">07</span>
+                <span class="card-icon">📋</span>
+                <span class="card-title">Práctica 7<br>Formularios básicos parte 2</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 8/Semana8.html">
+                <span class="card-num">08</span>
+                <span class="card-icon">⚡</span>
+                <span class="card-title">Práctica 8<br>Desarrollo de paginas web con HTML y CSS3</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 9/Semana9.html">
+                <span class="card-num">09</span>
+                <span class="card-icon">🔲</span>
+                <span class="card-title">Práctica 9<br>Modelo de cajas con CSS</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 10/Semana10.html">
+                <span class="card-num">10</span>
+                <span class="card-icon">📱</span>
+                <span class="card-title">Práctica 10<br>Examen 2</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 11/Semana11.html">
+                <span class="card-num">11</span>
+                <span class="card-icon">✨</span>
+                <span class="card-title">Práctica 11<br>Dinamismo con CSS3</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 12/Semana12.html">
+                <span class="card-num">12</span>
+                <span class="card-icon">🎭</span>
+                <span class="card-title">Práctica 12<br>Boostrap</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+            <a class="card" href="./Semana 13/Semana13.html">
+                <span class="card-num">13</span>
+                <span class="card-icon">🌐</span>
+                <span class="card-title">Práctica 13<br>Sintaxis básica de JS, funciones, eventos y acceso a elementos
+                    HTML</span>
+                <span class="card-arrow">Ver práctica →</span>
+            </a>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <strong>Jonathan David Portillo Osorio</strong> &nbsp;·&nbsp; Diseño de Páginas Web &nbsp;·&nbsp; © 2026
+    </footer>
+</body>
+
+</html>

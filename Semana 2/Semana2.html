@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semana 2 – Jonathan David Portillo Osorio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0f2340;
+            --teal: #1a7f7a;
+            --teal-lt: #22a89f;
+            --gold: #e8a832;
+            --cream: #f5f0e8;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 24px rgba(15, 35, 64, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ─────────────────────────────────────────────── */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #163452 60%, #1a4a6b 100%);
+            color: var(--white);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26, 127, 122, .35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232, 168, 50, .18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 56px 32px 48px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, .65);
+            font-size: .82rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: .04em;
+            transition: color .2s;
+            z-index: 2;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 168, 50, .18);
+            border: 1px solid rgba(232, 168, 50, .45);
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            animation: fadeDown .6s ease both;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            animation: fadeDown .7s .1s ease both;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            font-size: clamp(.95rem, 2.5vw, 1.1rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, .75);
+            max-width: 520px;
+            animation: fadeDown .7s .2s ease both;
+        }
+
+        .divider-line {
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-lt), var(--gold));
+            border-radius: 2px;
+            animation: fadeDown .7s .3s ease both;
+        }
+
+        .week-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 127, 122, .22);
+            border: 1px solid rgba(34, 168, 159, .4);
+            color: var(--teal-lt);
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 999px;
+            animation: fadeDown .7s .35s ease both;
+        }
+
+        /* ── MAIN ───────────────────────────────────────────────── */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(15, 35, 64, .25), transparent);
+        }
+
+        .count-tag {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .1);
+            border: 1px solid rgba(26, 127, 122, .2);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .section-sub {
+            color: var(--gray);
+            font-size: .92rem;
+            margin-bottom: 36px;
+        }
+
+        /* ── GRID: 3 columnas ───────────────────────────────────── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* ── CARDS ──────────────────────────────────────────────── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(15, 35, 64, .08);
+            border-radius: 20px;
+            padding: 28px 22px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--navy);
+            box-shadow: var(--shadow);
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+            animation: fadeUp .5s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .28s ease;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 80% 80%, rgba(26, 127, 122, .06), transparent 70%);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(15, 35, 64, .16);
+            border-color: rgba(26, 127, 122, .3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: .06s
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .12s
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .18s
+        }
+
+        .card:nth-child(4) {
+            animation-delay: .24s
+        }
+
+        .card:nth-child(5) {
+            animation-delay: .30s
+        }
+
+        .card:nth-child(6) {
+            animation-delay: .36s
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--teal-lt);
+            opacity: .28;
+            line-height: 1;
+            font-weight: 700;
+            transition: opacity .2s;
+        }
+
+        .card:hover .card-num {
+            opacity: .55;
+        }
+
+        .card-icon-wrap {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(26, 127, 122, .12), rgba(34, 168, 159, .08));
+            border: 1px solid rgba(26, 127, 122, .15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: background .2s, border-color .2s;
+        }
+
+        .card:hover .card-icon-wrap {
+            background: linear-gradient(135deg, rgba(26, 127, 122, .2), rgba(34, 168, 159, .14));
+            border-color: rgba(26, 127, 122, .3);
+        }
+
+        .card-label {
+            font-size: .68rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: rgba(26, 127, 122, .08);
+            border: 1px solid rgba(26, 127, 122, .15);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--navy);
+        }
+
+        .card-desc {
+            font-size: .84rem;
+            color: var(--gray);
+            line-height: 1.55;
+            font-weight: 300;
+        }
+
+        .card-footer {
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tag {
+            font-size: .68rem;
+            font-weight: 500;
+            color: var(--navy);
+            background: rgba(15, 35, 64, .06);
+            border: 1px solid rgba(15, 35, 64, .1);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .card-arrow {
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity .2s, gap .2s;
+            flex-shrink: 0;
+        }
+
+        .card:hover .card-arrow {
+            opacity: 1;
+            gap: 8px;
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────── */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .5);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: .82rem;
+            letter-spacing: .03em;
+        }
+
+        footer strong {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        /* ── KEYFRAMES ──────────────────────────────────────────── */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────────────────── */
+        @media (max-width: 760px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .card {
+                padding: 22px 18px 20px;
+            }
+
+            .back-link {
+                top: 16px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <a class="back-link" href="../index.html">← Volver al portafolio</a>
+        <div class="header-inner">
+            <div class="badge">✦ Portafolio Académico</div>
+            <div class="week-pill">📅 Semana 2</div>
+            <h1>Jonathan David<br><span>Portillo Osorio</span></h1>
+            <div class="divider-line"></div>
+            <p class="subtitle">Ejercicios de la segunda semana — Etiquetas, Formato y Vínculos</p>
+        </div>
+    </header>
+    <!-- MAIN -->
+    <main>
+        <div class="section-header">
+            <h2 class="section-title">Ejercicios</h2>
+            <span class="count-tag">6 ejercicios</span>
+        </div>
+        <p class="section-sub">Selecciona un ejercicio para acceder a su contenido.</p>
+        <div class="grid">
+            <!-- Ejercicio 1 -->
+            <a class="card" href="../Semana 2/Ejercicios 2/Practica1.html">
+                <div class="card-header">
+                    <span class="card-num">01</span>
+                    <div class="card-icon-wrap">📖</div>
+                </div>
+                <span class="card-label">Ejercicio 1</span>
+                <span class="card-title">Cuento o leyenda<br>con etiquetas HTML</span>
+                <p class="card-desc">Página con un cuento o leyenda, mínimo 5 párrafos de 5 líneas, usando todas las
+                    etiquetas vistas. Color de fondo y texto verde oscuro.</p>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">&lt;p&gt;</span>
+                        <span class="tag">&lt;pre&gt;</span>
+                        <span class="tag">Color</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- Ejercicio 2 -->
+            <a class="card" href="../Semana 2/Ejercicios 2/Practica2.html">
+                <div class="card-header">
+                    <span class="card-num">02</span>
+                    <div class="card-icon-wrap">🔤</div>
+                </div>
+                <span class="card-label">Ejercicio 2</span>
+                <span class="card-title">Etiquetas de<br>formato de texto</span>
+                <p class="card-desc">Tabla de etiquetas HTML que producen: negrita, cursiva, superíndice, subíndice y
+                    texto tachado con sus respectivas etiquetas.</p>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">&lt;b&gt;</span>
+                        <span class="tag">&lt;sup&gt;</span>
+                        <span class="tag">&lt;sub&gt;</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- Ejercicio 3 -->
+            <a class="card" href="../Semana 2/Ejercicios 2/Practica3.html">
+                <div class="card-header">
+                    <span class="card-num">03</span>
+                    <div class="card-icon-wrap">🎨</div>
+                </div>
+                <span class="card-label">Ejercicio 3</span>
+                <span class="card-title">Líneas de colores<br>con &lt;hr&gt;</span>
+                <p class="card-desc">Página con 7 líneas horizontales usando la etiqueta &lt;hr&gt;, replicando el
+                    formato con franjas de colores (azul, rojo, blanco).</p>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">&lt;hr&gt;</span>
+                        <span class="tag">Color</span>
+                        <span class="tag">Formato</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- Ejercicio 4 -->
+            <a class="card" href="../Semana 2/Ejercicios 2/Practica4.html">
+                <div class="card-header">
+                    <span class="card-num">04</span>
+                    <div class="card-icon-wrap">🏷️</div>
+                </div>
+                <span class="card-label">Ejercicio 4</span>
+                <span class="card-title">Encabezados h1–h6<br>centrados</span>
+                <p class="card-desc">Página "Bienvenidos al mundo del lenguaje de etiquetas" con todos los niveles de
+                    encabezado del h1 al h6 en tamaño y peso decreciente.</p>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">h1–h6</span>
+                        <span class="tag">Tipografía</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- Ejercicio 5 -->
+            <a class="card" href="../Semana 2/Ejercicios 2/Practica5.html">
+                <div class="card-header">
+                    <span class="card-num">05</span>
+                    <div class="card-icon-wrap">🔗</div>
+                </div>
+                <span class="card-label">Ejercicio 5</span>
+                <span class="card-title">Sitio web de<br>4 páginas enlazadas</span>
+                <p class="card-desc">Sitio con index, proyectos, galería y contacto. Cada página tiene menú de
+                    navegación con vínculos relativos y absolutos entre sí.</p>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">Vínculos</span>
+                        <span class="tag">Menú</span>
+                        <span class="tag">Anclas</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+            <!-- Ejercicio 6 -->
+            <a class="card" href="../Semana 2/Ejercicios 2/Practica6.html">
+                <div class="card-header">
+                    <span class="card-num">06</span>
+                    <div class="card-icon-wrap">📚</div>
+                </div>
+                <span class="card-label">Ejercicio 6</span>
+                <span class="card-title">Glosario de<br>términos HTML</span>
+                <p class="card-desc">Definición de los principales términos y conceptos vistos en clase: etiquetas,
+                    atributos, elementos, estructura, entre otros.</p>
+                <div class="card-footer">
+                    <div class="card-tags">
+                        <span class="tag">Glosario</span>
+                        <span class="tag">Conceptos</span>
+                        <span class="tag">HTML</span>
+                    </div>
+                    <span class="card-arrow">Ver →</span>
+                </div>
+            </a>
+        </div>
+    </main </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <strong>Jonathan David Portillo Osorio</strong> &nbsp;·&nbsp; Diseño de Páginas Web &nbsp;·&nbsp; Semana 2
+        &nbsp;·&nbsp; © 2026
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vector de 12 Elementos</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 800px;
+            margin: auto;
+            margin-top: 50px;
+            background-color: white;
+            padding: 20px;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            text-align: center;
+        }
+
+        input {
+            width: 70px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: darkblue;
+        }
+
+        h1 {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function verificarVector() {
+            let positivos = 0;
+            let negativos = 0;
+            for (let i = 1; i <= 12; i++) {
+                let numero =
+                    parseFloat(document.getElementById("n" + i).value);
+                if (numero > 0) {
+                    positivos++;
+                }
+                else if (numero < 0) {
+                    negativos++;
+                }
+            }
+            let mensaje = "";
+            if (positivos == 12) {
+                mensaje = "CIERTO";
+            } else if (negativos == 12) {
+                mensaje = "FALSO";
+            } else {
+                mensaje = "MIXTO";
+            }
+            document.getElementById("resultado").innerHTML =
+                "Resultado: " + mensaje;
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <fieldset>
+        <h1>Vector de 12 Elementos</h1>
+        <p>
+            Ingrese los 12 números del vector:
+        </p>
+        <table border="1">
+            <tr>
+                <td><input type="number" id="n1"></td>
+                <td><input type="number" id="n2"></td>
+                <td><input type="number" id="n3"></td>
+                <td><input type="number" id="n4"></td>
+                <td><input type="number" id="n5"></td>
+                <td><input type="number" id="n6"></td>
+            </tr>
+            <tr>
+                <td><input type="number" id="n7"></td>
+                <td><input type="number" id="n8"></td>
+                <td><input type="number" id="n9"></td>
+                <td><input type="number" id="n10"></td>
+                <td><input type="number" id="n11"></td>
+                <td><input type="number" id="n12"></td>
+            </tr>
+        </table>
+        <button onclick="verificarVector()">
+            Verificar Vector
+        </button>
+        <div id="resultado"></div>
+    </fieldset>
+</body>
+
+</html>

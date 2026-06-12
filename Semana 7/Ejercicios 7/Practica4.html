@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Registro</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 700px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border: 4px solid black;
+            border-radius: 10px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 300px;
+            padding: 6px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .radio,
+        .check {
+            width: auto;
+        }
+
+        .boton {
+            width: auto;
+            padding: 10px 15px;
+            margin: 5px;
+        }
+
+        .volver {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .volver:hover {
+            background-color: lightgray;
+        }
+
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Semana7.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <h1>Formulario de Registro</h1>
+    <form autocomplete="on">
+        <fieldset>
+            <legend>Datos Personales</legend>
+            <label>Nombre</label><br>
+            <input type="text" required autofocus>
+            <br>
+            <label>Apellido</label><br>
+            <input type="text" required>
+            <br>
+            <label>Edad</label><br>
+            <input type="number" required>
+            <br>
+            <label>Fecha de Cumpleaños</label><br>
+            <input type="date" required>
+            <br>
+            <label>Género</label><br>
+            <input class="radio" type="radio" name="g" required> Masculino
+            <input class="radio" type="radio" name="g"> Femenino
+            <br><br>
+            <label>País</label><br>
+            <select required>
+                <option value="">Seleccione</option>
+                <option>El Salvador</option>
+                <option>Guatemala</option>
+                <option>Honduras</option>
+                <option>Nicaragua</option>
+                <option>Costa Rica</option>
+                <option>Panamá</option>
+                <option>México</option>
+                <option>Colombia</option>
+                <option>Argentina</option>
+                <option>España</option>
+            </select>
+            <br>
+            <label>Departamento o Provincia</label><br>
+            <input type="text" required>
+            <br>
+            <label>Dirección</label><br>
+            <textarea required></textarea>
+            <br>
+            <label>Color Favorito</label><br>
+            <input type="color" required>
+            <br>
+            <label>Teléfono Fijo</label><br>
+            <input type="tel" required>
+            <br>
+            <label>Teléfono Móvil</label><br>
+            <input type="tel" required>
+            <br>
+            <label>DUI</label><br>
+            <input type="text" pattern="[0-9]{8}-[0-9]{1}" placeholder="12345678-9" required>
+            <br>
+            <label>NIT</label><br>
+            <input type="text" pattern="[0-9]{4}-[0-9]{6}-[0-9]{3}-[0-9]{1}" placeholder="0000-000000-000-0" required>
+            <br>
+            <label>Número de ISSS</label><br>
+            <input type="text" pattern="[0-9]{9}" placeholder="123456789" required>
+            <br>
+            <label>Subir Imagen DUI</label><br>
+            <input type="file" required>
+            <br>
+            <label>Subir Imagen NIT</label><br>
+            <input type="file" required>
+            <br>
+            <label>Intereses Personales</label><br>
+            <input class="check" type="checkbox" required> Deportes
+            <input class="check" type="checkbox"> Música
+            <input class="check" type="checkbox"> Cine
+            <input class="check" type="checkbox"> Videojuegos
+            <input class="check" type="checkbox"> Tecnología
+            <input class="check" type="checkbox"> Viajes
+            <br><br>
+            <label>Comentarios</label><br>
+            <textarea></textarea>
+            <br>
+            <label>Evaluación de la Página</label><br>
+            <input type="range" min="10" max="100" required>
+            <br><br>
+            <legend>Acceso al Sistema</legend>
+            <label>Usuario</label><br>
+            <input type="text" required>
+            <br>
+            <label>Contraseña</label><br>
+            <input type="password" maxlength="10" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[\W]).{1,10}"
+                placeholder="Máx 10 caracteres" required>
+            <br>
+            <label>Repetir Contraseña</label><br>
+            <input type="password" required>
+            <br><br>
+            <input class="boton" type="submit" value="Enviar">
+            <input class="boton" type="reset" value="Cancelar">
+            <!-- Botón extra -->
+            <button class="boton" formaction="../Ejercicios 7/Practica3.html" formmethod="get" formtarget="_blank">
+                Ir al Ejercicio 3
+            </button>
+        </fieldset>
+    </form>
+</body>
+
+</html>

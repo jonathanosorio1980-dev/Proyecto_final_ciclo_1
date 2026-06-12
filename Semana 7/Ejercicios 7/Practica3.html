@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Operaciones Aritméticas</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 400px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border: 4px solid black;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .boton {
+            width: auto;
+            padding: 10px 15px;
+            margin: 5px;
+        }
+
+        .volver {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .volver:hover {
+            background-color: lightgray;
+        }
+
+        h1 {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function sumar() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            document.getElementById("resultado").value = n1 + n2;
+        }
+        function restar() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            document.getElementById("resultado").value = n1 - n2;
+        }
+        function multiplicar() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            document.getElementById("resultado").value = n1 * n2;
+        }
+        function dividir() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            document.getElementById("resultado").value = n1 / n2;
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Botón volver -->
+    <a href="../Semana7.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <br><br><br>
+    <h1>Operaciones Básicas</h1>
+    <form>
+        <fieldset>
+            <legend>Calculadora</legend>
+            <label>Primer Número</label><br>
+            <input type="number" id="num1">
+            <br>
+            <label>Segundo Número</label><br>
+            <input type="number" id="num2">
+            <br>
+            <input class="boton" type="button" value="Sumar" onclick="sumar()">
+            <input class="boton" type="button" value="Restar" onclick="restar()">
+            <input class="boton" type="button" value="Multiplicar" onclick="multiplicar()">
+            <input class="boton" type="button" value="Dividir" onclick="dividir()">
+            <br><br>
+            <label>Resultado</label><br>
+            <input type="text" id="resultado" readonly>
+        </fieldset>
+    </form>
+</body>
+
+</html>

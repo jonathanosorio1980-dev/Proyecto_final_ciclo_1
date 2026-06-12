@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Horizontal Desplegable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightblue;
+            margin: 0;
+        }
+
+        .boton {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: lightgray;
+        }
+
+        /* Menú principal */
+        .menu {
+            list-style: none;
+            margin: 80px 0 0 0;
+            padding: 0;
+            background-color: darkblue;
+            overflow: hidden;
+        }
+
+        .menu>li {
+            float: left;
+            position: relative;
+        }
+
+        .menu li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+        }
+
+        .menu li a:hover {
+            background-color: green;
+        }
+
+        /* Submenú */
+        .submenu {
+            display: none;
+            position: absolute;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background-color: #333;
+            min-width: 180px;
+        }
+
+        .submenu li {
+            border-bottom: 1px solid white;
+        }
+
+        .menu li:hover .submenu {
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 50px;
+            color: darkblue;
+        }
+
+        p {
+            text-align: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../Semana11.html">
+        <button class="boton">
+            Volver a Portafolio
+        </button>
+    </a>
+    <ul class="menu">
+        <li>
+            <a href="#">Inicio</a>
+        </li>
+        <li>
+            <a href="#">Productos</a>
+            <ul class="submenu">
+                <li><a href="#">Computadoras</a></li>
+                <li><a href="#">Laptops</a></li>
+                <li><a href="#">Impresoras</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#">Servicios</a>
+            <ul class="submenu">
+                <li><a href="#">Diseño Web</a></li>
+                <li><a href="#">Soporte Técnico</a></li>
+                <li><a href="#">Programación</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#">Contacto</a>
+            <ul class="submenu">
+                <li><a href="#">Correo</a></li>
+                <li><a href="#">Teléfono</a></li>
+            </ul>
+        </li>
+    </ul>
+    <h1>Menú Horizontal Desplegable</h1>
+    <p>
+        Pase el cursor sobre las opciones del menú para visualizar los enlaces.
+    </p>
+</body>
+
+</html>

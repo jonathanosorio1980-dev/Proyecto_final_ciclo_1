@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Números Pares e Impares</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        fieldset {
+            width: 450px;
+            margin: auto;
+            margin-top: 100px;
+            background-color: white;
+            padding: 20px;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .volver {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function analizarNumeros() {
+            let inicio =
+                parseInt(document.getElementById("inicio").value);
+            let fin =
+                parseInt(document.getElementById("fin").value);
+            let pares = "";
+            let impares = "";
+            let contadorPares = 0;
+            let contadorImpares = 0;
+            for (let i = inicio; i <= fin; i++) {
+                if (i % 2 == 0) {
+                    pares += i + " ";
+                    contadorPares++;
+                } else {
+                    impares += i + " ";
+                    contadorImpares++;
+                }
+            }
+            alert(
+                "NÚMEROS PARES\n\n" +
+                "Cantidad: " + contadorPares +
+                "\nNúmeros: " + pares +
+                "\n\nNÚMEROS IMPARES\n\n" +
+                "Cantidad: " + contadorImpares +
+                "\nNúmeros: " + impares
+            );
+        }
+    </script>
+</head>
+
+<body>
+    <a href="../Semana13.html">
+        <button class="volver">
+            Volver a Portafolio
+        </button>
+    </a>
+    <fieldset>
+        <h1>Pares e Impares</h1>
+        <label>Primer Número:</label><br>
+        <input type="number" id="inicio">
+        <br>
+        <label>Segundo Número:</label><br>
+        <input type="number" id="fin">
+        <br>
+        <button onclick="analizarNumeros()">
+            Analizar
+        </button>
+    </fieldset>
+</body>
+
+</html>
